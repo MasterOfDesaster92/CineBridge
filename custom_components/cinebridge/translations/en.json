@@ -1,0 +1,298 @@
+{
+  "config": {
+    "flow_title": "CineBridge {host}",
+    "step": {
+      "user": {
+        "title": "Connect CineBridge",
+        "description": "Address, port and token of the CineBridge Companion on the HTPC.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "CineBridge discovered",
+        "description": "Companion found at {host}:{port}. Enter the token from the Companion configuration.",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew token",
+        "description": "The Companion at {host} rejected the token. Enter the current token.",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the Companion.",
+      "invalid_auth": "Token rejected.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Companion is already configured.",
+      "reauth_successful": "Token updated.",
+      "reconfigure_successful": "Connection updated.",
+      "wrong_device": "A different Companion answers at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CineBridge options",
+        "description": "New categories enable previously disabled shader parameters; manually disabled ones stay off.",
+        "data": {
+          "categories": "Shader categories (enabled by default)",
+          "madvr_group": "madVR profile group for the picture format"
+        },
+        "data_description": {
+          "categories": "Parameters of these categories are enabled as entities.",
+          "madvr_group": "Group path, e.g. “processing\\Profile Group 1”. Empty = first group."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "madvr_format": {
+        "name": "Picture format"
+      },
+      "reshade_preset": {
+        "name": "Preset"
+      }
+    },
+    "sensor": {
+      "original_video_size": {
+        "name": "Source resolution"
+      },
+      "ar_adjusted_video_size": {
+        "name": "AR-adjusted size"
+      },
+      "video_crop_rect": {
+        "name": "Detected image area"
+      },
+      "frame_rate": {
+        "name": "Frame rate"
+      },
+      "refresh_rate": {
+        "name": "Refresh rate"
+      },
+      "display_mode": {
+        "name": "Display mode"
+      },
+      "yuv_matrix": {
+        "name": "YUV matrix"
+      },
+      "companion_version": {
+        "name": "Version"
+      },
+      "player_state": {
+        "name": "Player status",
+        "state": {
+          "playing": "Playing",
+          "paused": "Paused",
+          "stopped": "Stopped"
+        }
+      },
+      "player_file": {
+        "name": "File"
+      }
+    },
+    "binary_sensor": {
+      "hdr_output": {
+        "name": "HDR output"
+      },
+      "exclusive_mode": {
+        "name": "Exclusive mode"
+      },
+      "connected": {
+        "name": "Connected"
+      },
+      "addon_connected": {
+        "name": "Add-on connected"
+      }
+    },
+    "number": {
+      "zoom_x": {
+        "name": "Zoom factor X"
+      },
+      "zoom_y": {
+        "name": "Zoom factor Y"
+      }
+    },
+    "switch": {
+      "effects_enabled": {
+        "name": "All effects"
+      }
+    },
+    "button": {
+      "save_preset": {
+        "name": "Save preset"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "CineBridge is not connected."
+    },
+    "command_failed": {
+      "message": "Command {cmd} failed: {error}"
+    },
+    "entry_not_found": {
+      "message": "No loaded CineBridge entry found."
+    },
+    "multiple_entries": {
+      "message": "Multiple CineBridge entries: please set config_entry_id."
+    },
+    "id_missing": {
+      "message": "Please provide the id (effect::name) or effect and name."
+    }
+  },
+  "services": {
+    "set_shader_value": {
+      "name": "Set shader value",
+      "description": "Sets a ReShade parameter (multi-component via list).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        },
+        "uniform": {
+          "name": "Parameter ID",
+          "description": "Full id “effect::name”."
+        },
+        "effect": {
+          "name": "Effect",
+          "description": "Effect file, e.g. nn.fx (instead of parameter id)."
+        },
+        "name": {
+          "name": "Parameter name",
+          "description": "Uniform name, e.g. a6DF."
+        },
+        "value": {
+          "name": "Value",
+          "description": "Number, boolean or list."
+        }
+      }
+    },
+    "set_technique": {
+      "name": "Set technique",
+      "description": "Enables or disables a ReShade technique.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        },
+        "technique": {
+          "name": "Technique ID",
+          "description": "Full id “effect::name”."
+        },
+        "effect": {
+          "name": "Effect",
+          "description": "Effect file (instead of technique id)."
+        },
+        "name": {
+          "name": "Technique name",
+          "description": "Technique name."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Enable the technique?"
+        }
+      }
+    },
+    "save_preset": {
+      "name": "Save preset",
+      "description": "Saves the current ReShade preset.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        }
+      }
+    },
+    "madvr_set_zoom": {
+      "name": "Set madVR zoom",
+      "description": "Sets zoom parameters via madVR.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "madVR zoom mode."
+        },
+        "factor_x": {
+          "name": "Factor X",
+          "description": "Horizontal zoom factor."
+        },
+        "factor_y": {
+          "name": "Factor Y",
+          "description": "Vertical zoom factor."
+        },
+        "align_x": {
+          "name": "Alignment X",
+          "description": "Horizontal alignment."
+        },
+        "align_y": {
+          "name": "Alignment Y",
+          "description": "Vertical alignment."
+        },
+        "offset_x": {
+          "name": "Offset X",
+          "description": "Horizontal offset."
+        },
+        "offset_y": {
+          "name": "Offset Y",
+          "description": "Vertical offset."
+        },
+        "ar_override": {
+          "name": "Aspect ratio override",
+          "description": "Forced aspect ratio."
+        }
+      }
+    },
+    "madvr_osd_message": {
+      "name": "Show madVR message",
+      "description": "Shows a message in the madVR image.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text to show."
+        },
+        "duration_ms": {
+          "name": "Duration (ms)",
+          "description": "Display time in milliseconds."
+        }
+      }
+    },
+    "send_key": {
+      "name": "Send key (emergency)",
+      "description": "Sends keys to MPC-HC, only if the player has focus.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Companion",
+          "description": "Only needed if several CineBridge Companions are set up."
+        },
+        "keys": {
+          "name": "Keys",
+          "description": "e.g. ctrl+j"
+        }
+      }
+    }
+  }
+}

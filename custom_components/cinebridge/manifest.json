@@ -1,0 +1,13 @@
+{
+  "domain": "cinebridge",
+  "name": "CineBridge",
+  "codeowners": ["@MasterOfDesaster92"],
+  "config_flow": true,
+  "documentation": "https://github.com/MasterOfDesaster92/CineBridge",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MasterOfDesaster92/CineBridge/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": ["_cinebridge._tcp.local."]
+}
