@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>CineBridge.Companion</RootNamespace>
+    <AssemblyName>CineBridge.Companion</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Tray-Oberfläche per reinem Win32-P/Invoke (kein WinForms): so baubar auch ohne WindowsDesktop-SDK. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CineBridge.Core\CineBridge.Core.csproj" />
+  </ItemGroup>
+</Project>
