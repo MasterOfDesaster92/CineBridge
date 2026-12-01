@@ -131,6 +131,7 @@ Fehlercodes in `ack.error`: `not_available` (Runtime/madVR fehlt), `unknown_id`,
 
 ### Verbindungsaufbau
 
+0. Optional: Der mDNS-TXT-Record enthält `id=<companion_id>`; HA erkennt damit bekannte Companions bei Adresswechsel.
 1. Client sendet `{"type":"auth","token":"…","client":"home-assistant","protocol":1}` als erste Nachricht.
 2. Server antwortet `{"type":"auth_ok","companion_id":"<stabile GUID>","companion_version":"…","protocol":1}`
    oder `{"type":"auth_failed"}` und schließt.
@@ -142,7 +143,7 @@ Fehlercodes in `ack.error`: `not_available` (Runtime/madVR fehlt), `unknown_id`,
 |---|---|
 | `state` | `state`: `{ "addon_connected": bool, "player": {...}, "display": {...}, "reshade": {...}, "madvr": {...} }` |
 | `patch` | `ops`: Liste von `{ "path": "reshade.uniforms[id=…].value", "value": … }` – siehe unten |
-| `result` | `id`, `ok`, `value?`, `error?` – Antwort auf `cmd` |
+| `result` | `req`, `ok`, `value?`, `error?` – Antwort auf `cmd` |
 | `pong` | Antwort auf `ping` |
 
 `player`: `{ "running": bool, "state": "playing|paused|stopped", "file": "…", "position": s, "duration": s }`
@@ -162,7 +163,9 @@ Patch-Pfade (bewusst wenige, einfache Formen):
 
 ### Client → Server
 
-`{"type":"cmd","id":<int>,"cmd":"<name>", ...}` – gleiche `cmd`-Namen und Parameter wie auf der Pipe
+Die Nachrichtennummer heißt wie auf der Pipe `req`; `id` bleibt den Parametern (Uniform-/Technik-ID) vorbehalten.
+
+`{"type":"cmd","req":<int>,"cmd":"<name>", ...}` – gleiche `cmd`-Namen und Parameter wie auf der Pipe
 (ohne `get_snapshot`), plus:
 
 | `cmd` | Wirkung |
