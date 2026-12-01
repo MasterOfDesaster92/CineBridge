@@ -6,6 +6,7 @@ from collections.abc import Callable, Iterable
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -30,14 +31,22 @@ def device_info(coordinator: CineBridgeCoordinator, section: str | None) -> Devi
             model="Companion",
             sw_version=info.get("companion_version"),
         )
-    return DeviceInfo(
+    info = DeviceInfo(
         identifiers={(DOMAIN, f"{cid}_{section}")},
         name=DEVICE_NAMES[section],
         manufacturer="CineBridge",
         model=DEVICE_NAMES[section],
         sw_version=coordinator.section(section).get("version"),
-        via_device=(DOMAIN, cid),
     )
+    # Neuere HA-Versionen ersetzen `via_device` (Tupel) durch `via_device_id`;
+    # ältere kennen nur `via_device`.
+    if "via_device_id" in DeviceInfo.__annotations__:
+        parent = dr.async_get(coordinator.hass).async_get_device(identifiers={(DOMAIN, cid)})
+        if parent is not None:
+            info["via_device_id"] = parent.id  # type: ignore[typeddict-unknown-key]
+            return info
+    info["via_device"] = (DOMAIN, cid)
+    return info
 
 
 class CineBridgeEntity(CoordinatorEntity[CineBridgeCoordinator]):

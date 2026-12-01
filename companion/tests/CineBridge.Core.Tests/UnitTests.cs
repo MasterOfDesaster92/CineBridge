@@ -194,6 +194,33 @@ public class MiscTests
     }
 
     [Fact]
+    public void Mdns_advertises_only_default_gateway_interface()
+    {
+        var eth = IPAddress.Parse("192.168.178.85");
+        var xilica = IPAddress.Parse("192.168.1.100");
+        var result = MdnsAdvertiser.SelectAdvertised(new[] { (xilica, false), (eth, true) }, null);
+        Assert.Equal(new[] { eth }, result);
+    }
+
+    [Fact]
+    public void Mdns_falls_back_to_all_addresses_without_gateway()
+    {
+        var a = IPAddress.Parse("192.168.1.10");
+        var b = IPAddress.Parse("10.0.0.5");
+        Assert.Equal(new[] { a, b }, MdnsAdvertiser.SelectAdvertised(new[] { (a, false), (b, false) }, null));
+    }
+
+    [Fact]
+    public void Mdns_configured_addresses_win_and_invalid_ones_are_ignored()
+    {
+        var eth = IPAddress.Parse("192.168.178.85");
+        var result = MdnsAdvertiser.SelectAdvertised(new[] { (eth, true) }, new[] { " 192.168.1.100 ", "kaputt", "::1" });
+        Assert.Equal(new[] { IPAddress.Parse("192.168.1.100") }, result);
+        // nur ungültige Einträge: automatische Auswahl
+        Assert.Equal(new[] { eth }, MdnsAdvertiser.SelectAdvertised(new[] { (eth, true) }, new[] { "kaputt" }));
+    }
+
+    [Fact]
     public void Mdns_response_roundtrip_and_matching()
     {
         var svc = new MdnsServiceInfo("CineBridge-HTPC", "_cinebridge._tcp.local.", "HTPC", 8765,

@@ -81,6 +81,19 @@ async def async_validate(
         raise CannotConnect(str(err)) from err
 
 
+async def async_host_reachable(host: str, port: int, timeout: float = 3.0) -> bool:
+    """Prüft per TCP-Verbindungsaufbau, ob `host:port` erreichbar ist."""
+    try:
+        async with asyncio.timeout(timeout):
+            _reader, writer = await asyncio.open_connection(host, port)
+    except (OSError, TimeoutError):
+        return False
+    writer.close()
+    with contextlib.suppress(OSError):
+        await writer.wait_closed()
+    return True
+
+
 class CineBridgeClient:
     """Hält die WebSocket-Verbindung (mit Backoff) und führt Befehle aus."""
 

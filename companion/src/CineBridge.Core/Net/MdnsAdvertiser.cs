@@ -16,18 +16,42 @@ public sealed class MdnsAdvertiser
 
     private readonly Func<MdnsServiceInfo> _info;
     private readonly ILogger _log;
+    private readonly IReadOnlyList<string> _overrides;
     private Socket? _socket;
     private DateTime _lastReply = DateTime.MinValue;
 
-    public MdnsAdvertiser(Func<MdnsServiceInfo> info, ILogger log) { _info = info; _log = log; }
+    public MdnsAdvertiser(Func<MdnsServiceInfo> info, ILogger log, IReadOnlyList<string>? advertiseAddresses = null)
+    { _info = info; _log = log; _overrides = advertiseAddresses ?? Array.Empty<string>(); }
 
-    public static IReadOnlyList<IPAddress> LocalIPv4Addresses() =>
-        NetworkInterface.GetAllNetworkInterfaces()
-            .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-            .SelectMany(n => n.GetIPProperties().UnicastAddresses)
-            .Select(a => a.Address)
-            .Where(a => a.AddressFamily == AddressFamily.InterNetwork && !a.ToString().StartsWith("169.254."))
-            .ToList();
+    /// <summary>
+    /// Wählt die anzukündigenden Adressen. Vorrang hat die Konfiguration (<paramref name="overrides"/>); sonst
+    /// nur Schnittstellen mit Standard-Gateway; gibt es keine, alle (bisheriges Verhalten).
+    /// </summary>
+    public static IReadOnlyList<IPAddress> SelectAdvertised(
+        IEnumerable<(IPAddress Address, bool HasDefaultGateway)> candidates, IEnumerable<string>? overrides)
+    {
+        var list = candidates.ToList();
+        var configured = (overrides ?? Enumerable.Empty<string>())
+            .Select(a => IPAddress.TryParse(a?.Trim(), out var ip) && ip.AddressFamily == AddressFamily.InterNetwork ? ip : null)
+            .Where(ip => ip is not null).Select(ip => ip!).Distinct().ToList();
+        if (configured.Count > 0) return configured;
+        var routed = list.Where(c => c.HasDefaultGateway).Select(c => c.Address).ToList();
+        return routed.Count > 0 ? routed : list.Select(c => c.Address).ToList();
+    }
+
+    public static IReadOnlyList<IPAddress> LocalIPv4Addresses(IEnumerable<string>? overrides = null) =>
+        SelectAdvertised(
+            NetworkInterface.GetAllNetworkInterfaces()
+                .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+                .SelectMany(n =>
+                {
+                    var props = n.GetIPProperties();
+                    var gateway = props.GatewayAddresses.Any(g =>
+                        g.Address.AddressFamily == AddressFamily.InterNetwork && !g.Address.Equals(IPAddress.Any));
+                    return props.UnicastAddresses.Select(a => (a.Address, gateway));
+                })
+                .Where(t => t.Address.AddressFamily == AddressFamily.InterNetwork && !t.Address.ToString().StartsWith("169.254.")),
+            overrides);
 
     public async Task RunAsync(CancellationToken ct)
     {
@@ -36,7 +60,7 @@ public sealed class MdnsAdvertiser
             _socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             _socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
             _socket.Bind(new IPEndPoint(IPAddress.Any, MdnsPort));
-            foreach (var addr in LocalIPv4Addresses())
+            foreach (var addr in LocalIPv4Addresses(_overrides))
             {
                 try { _socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.AddMembership, new MulticastOption(Group, addr)); }
                 catch (SocketException) { /* Schnittstelle ohne Multicast */ }
@@ -50,7 +74,8 @@ public sealed class MdnsAdvertiser
             return;
         }
 
-        _log.LogInformation("mDNS-Ankündigung: {Name}", _info().InstanceFqdn);
+        _log.LogInformation("mDNS-Ankündigung: {Name} mit {Addresses}", _info().InstanceFqdn,
+            string.Join(", ", LocalIPv4Addresses(_overrides)));
         var announce = Task.Run(() => AnnounceLoopAsync(ct), ct);
         var buffer = new byte[9000];
         try
@@ -101,7 +126,7 @@ public sealed class MdnsAdvertiser
         var s = _socket;
         if (s is null) return;
         var target = new IPEndPoint(Group, MdnsPort);
-        foreach (var addr in LocalIPv4Addresses().DefaultIfEmpty(IPAddress.Any))
+        foreach (var addr in LocalIPv4Addresses(_overrides).DefaultIfEmpty(IPAddress.Any))
         {
             try
             {
