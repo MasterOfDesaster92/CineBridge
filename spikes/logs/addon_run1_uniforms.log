@@ -1,0 +1,89 @@
+07:32:07.715 [pid 15872 tid 16208] === add-on attached; madVR64.ax already loaded=no
+07:32:08.171 [pid 15872 tid 16208] reshade_reloaded_effects: runtime=0000023C38670C90 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:32:08.173 [pid 15872 tid 16208] reshade_present: new runtime 0000023C38670C90 hwnd=000000000008074A class='AfxWnd140su' client=158x85 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:32:08.807 [pid 15872 tid 13776] reshade_reloaded_effects: runtime=0000023CAB7AFAA0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:32:08.810 [pid 15872 tid 13776] reshade_present: new runtime 0000023CAB7AFAA0 hwnd=000000000011078E class='madVR' client=3840x1606 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:32:09.172 [pid 15872 tid 13776] reshade_reloaded_effects: runtime=0000023CAB7AFAA0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:32:31.963 [pid 15872 tid 26488] RUN modules
+07:32:31.963 [pid 15872 tid 26488] module madVR64.ax loaded=yes
+07:32:31.963 [pid 15872 tid 26488] module mvrSettings64.dll loaded=yes
+07:32:31.963 [pid 15872 tid 26488] module d3d9.dll loaded=yes
+07:32:31.963 [pid 15872 tid 26488] module madHcNet64.dll loaded=yes
+07:32:31.963 [pid 15872 tid 26488] module quartz.dll loaded=yes
+07:32:31.963 [pid 15872 tid 26488] RUN rot
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::StorageProviderSearchHandler
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::KFMRequestHandler
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::FileSyncClient
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::SyncEngineEnumeratorFactory
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::KFMStatusLocalFactory
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::ToastActivation
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::StorageProviderStatusUISourceLocalFactory
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::SyncEngineStorageProviderHandlerProxy
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::SyncClientState
+07:32:31.965 [pid 15872 tid 26488] rot entry: !Personal-Monikers::SyncEngineCOMServer
+07:32:31.965 [pid 15872 tid 26488] rot entry: !FilterGraph 0000023C3B3D0BB0 pid 00003e00 (MPC-HC)
+07:32:31.965 [pid 15872 tid 26488] rot entry: !FilterGraph 0000023C3B3AF130 pid 00003e00 (MPC-HC)
+07:32:31.965 [pid 15872 tid 26488] rot: 12 entries, 2 FilterGraph entries
+07:32:32.028 [pid 15872 tid 13776] RUN (runtime 0000023CAB7AFAA0) preset
+07:32:32.029 [pid 15872 tid 13776] preset: current='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:32:32.029 [pid 15872 tid 13776] RUN (runtime 0000023CAB7AFAA0) techs
+07:32:32.029 [pid 15872 tid 13776] technique enabled: nnDYKOREL_20251112
+07:32:32.029 [pid 15872 tid 13776] RUN (runtime 0000023CAB7AFAA0) uniforms
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #1 name=a168 type=int[1x1] value=1 ui_type='combo' ui_label='Ansicht' ui_category='DARSTELLUNG' ui_items='Original|Normal' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #2 name=a4A5 type=int[1x1] value=3 ui_type='combo' ui_label='Monitoring-Ansicht' ui_category='DARSTELLUNG' ui_items='Original|Normal|SideBySide|SideBySide-mirror|SplitScreen' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #3 name=a6DE type=bool[1x1] value=0 ui_type='checkbox' ui_label='Aktiviere Monitoring-Ansicht' ui_category='DARSTELLUNG' ui_items='' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #4 name=a608 type=int[1x1] value=2 ui_type='combo' ui_label='Schwarzwert Optimierung' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #5 name=a5BB type=int[1x1] value=1 ui_type='combo' ui_label='Mittlere Helligkeit erhöhen' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|hell|sehr hell' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #6 name=a609 type=int[1x1] value=3 ui_type='combo' ui_label='Highligths verstärken' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #7 name=a60A type=int[1x1] value=2 ui_type='combo' ui_label='Farbsättigung erhöhen' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #8 name=a6DF type=int[1x1] value=2 ui_type='combo' ui_label='Rauschfilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #9 name=a731 type=int[1x1] value=2 ui_type='combo' ui_label='Klarheit' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #10 name=a6E0 type=int[1x1] value=2 ui_type='combo' ui_label='Schärfefilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #11 name=a791 type=int[1x1] value=0 ui_type='combo' ui_label='Bandingfilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #12 name=a8AE type=int[1x1] value=0 ui_type='combo' ui_label='Bildstabilisierung' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #13 name=a672 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Schwarzwert Optimierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #14 name=a60B type=bool[1x1] value=1 ui_type='checkbox' ui_label='Mittlere Helligkeit erhöhen' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #15 name=a673 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Highligths verstärken' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #16 name=a674 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Farbsättigung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.029 [pid 15872 tid 13776] UNIFORM #17 name=a60C type=bool[1x1] value=1 ui_type='checkbox' ui_label='Rauschfilter' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #18 name=a657 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Klarheit' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #19 name=a60D type=bool[1x1] value=1 ui_type='checkbox' ui_label='Schärfefilter' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #20 name=a84A type=bool[1x1] value=1 ui_type='checkbox' ui_label='Bandingfilter ' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #21 name=a852 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Bildstabilisierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #22 name=a803 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Extra-HLKicker 2.0' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #23 name=a918 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Extra-Dimming Korrektur' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #24 name=a73A type=bool[1x1] value=0 ui_type='checkbox' ui_label='Extra-Entsättigung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #25 name=a792 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Extra-Kalibrierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #26 name=a919 type=bool[1x1] value=0 ui_type='a8AF' ui_label='Element:Funktions-Indikatoren  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #27 name=a998 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Kontrast  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #28 name=a9C5 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Element:Luminanz-Histogramme  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #29 name=a948 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Farbsättigung  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #30 name=a95E type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Details  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #31 name=a9CC type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Details-Klarheit ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #32 name=a949 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Stabilisierung  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #33 name=a9A2 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Element:Stabilisierung-Oszy ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #34 name=a72A type=int[1x1] value=1 ui_type='combo' ui_label='Monitoring-Ansicht' ui_category='DARSTELLUNG-MONITORING' ui_items='Gross|Kompakt|Hintergrund' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #35 name=a5BD type=int[1x1] value=1 ui_type='combo' ui_label='Mode' ui_category='EXTRA-HighLightKicker 2.0' ui_items='Beamer|Shader' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #36 name=a686 type=int[1x1] value=35 ui_type='slider' ui_label='Gain Rot' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #37 name=a687 type=int[1x1] value=0 ui_type='slider' ui_label='Gain Grün' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #38 name=a688 type=int[1x1] value=40 ui_type='slider' ui_label='Gain Blau' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #39 name=a5BE type=int[1x1] value=3 ui_type='slider' ui_label='Limit Fade2Black' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=20.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #40 name=a371 type=int[1x1] value=0 ui_type='combo' ui_label='Dimming Kompensation' ui_category='EXTRA-Laser Dimming' ui_items='AUS|JVC NZ8 LD Off|JVC NZ8 LD1|JVC NZ8 LD2|JVC NZ8 LD3' source='' min=- max=-
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #41 name=a5BF type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Rot' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #42 name=a5C0 type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Grün' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #43 name=a5C1 type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Blau' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #44 name=a744 type=int[1x1] value=0 ui_type='slider' ui_label='Luminanz:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+07:32:32.030 [pid 15872 tid 13776] UNIFORM #45 name=a5C2 type=float[1x1] value=10 ui_type='slider' ui_label='Luminanz:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #46 name=a79E type=float[1x1] value=0 ui_type='slider' ui_label='Luminanz:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #47 name=a6CE type=float[1x1] value=0 ui_type='slider' ui_label='Rot:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #48 name=a5B2 type=float[1x1] value=10 ui_type='slider' ui_label='Rot:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #49 name=a783 type=float[1x1] value=0 ui_type='slider' ui_label='Rot:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #50 name=a782 type=float[1x1] value=0 ui_type='slider' ui_label='Grün:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #51 name=a656 type=float[1x1] value=10 ui_type='slider' ui_label='Grün:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #52 name=a848 type=float[1x1] value=0 ui_type='slider' ui_label='Grün:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #53 name=a72C type=float[1x1] value=0 ui_type='slider' ui_label='Blau:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #54 name=a5F8 type=float[1x1] value=10 ui_type='slider' ui_label='Blau:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM #55 name=a7F0 type=float[1x1] value=0 ui_type='slider' ui_label='Blau:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+07:32:32.031 [pid 15872 tid 13776] UNIFORM_COUNT nnDYKOREL_reworked_no_logo.fx = 55
+07:32:32.031 [pid 15872 tid 13776] RUN (runtime 0000023CAB7AFAA0) uget a6DF
+07:32:32.031 [pid 15872 tid 13776] uget a6DF = 2

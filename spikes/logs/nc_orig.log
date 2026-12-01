@@ -1,0 +1,29 @@
+﻿===== 127.0.0.1:60562 =====
+connected
+-> #1 component='' instance=0x0 command='hello' params=376 bytes
+<- #18 pid=11944 component='' instance=0x0 command='hello' params=3246 bytes (crcOk=True)
+     computerName=HTPC-CINEMOPS
+     userName=fabia
+     os=Windows 11
+     exeFile=mpc-hc64.exe
+     exeVersion=2.4.2.0
+     exeDescr=MPC-HC (x64)
+     exeIcon=<1504 chars>
+     
+-> #2 component='' instance=0x0 command='confirm' params=0 bytes
+<- #19 pid=11944 component='madVR' instance=0x1ECB9A70040 command='hello' params=138 bytes (crcOk=True)
+     mvrVersion=0.92.17.0
+     gpuName=NVIDIA GeForce RTX 5070 Ti
+     monitorName=
+     
+<- #20 pid=11944 component='' instance=0x0 command='store:Chapters' params=0 bytes (crcOk=True)
+     hex=
+-> #3 component='madVR' instance=0x1ECB9A70040 command='GetSettings' params=0 bytes
+<- #3 pid=11944 component='' instance=0x0 command='reply' params=134672 bytes (crcOk=True)
+     reply to #3 (GetSettings was #3)
+     saved 134672 bytes to C:\Users\fabia\source\cinebridge-spikes\logs\getsettings-60562.bin; first bytes 6D636667010000004F0100000000000006000000666F6C64657204000000726F
+<- #21 pid=11944 component='' instance=0x0 command='store:Streams' params=361 bytes (crcOk=True)
+<- #22 pid=11944 component='' instance=0x0 command='store:GraphState' params=7 bytes (crcOk=True)
+     hex=52756E6E696E67
+done: peerPid=11944 myPid=26052 confirmed=True madVRinstance=0x1ECB9A70040 askedGetSettings=True
+-> #4 component='' instance=0x0 command='bye' params=0 bytes

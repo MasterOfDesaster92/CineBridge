@@ -1,0 +1,176 @@
+07:35:11.364 [pid 2240 tid 24416] === add-on attached; madVR64.ax already loaded=no
+07:35:11.815 [pid 2240 tid 24416] reshade_reloaded_effects: runtime=0000023B62137DB0 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:35:11.817 [pid 2240 tid 24416] reshade_present: new runtime 0000023B62137DB0 hwnd=00000000000F0814 class='AfxWnd140su' client=158x85 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:35:12.447 [pid 2240 tid 25688] reshade_reloaded_effects: runtime=0000023B143A24B0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:35:12.451 [pid 2240 tid 25688] reshade_present: new runtime 0000023B143A24B0 hwnd=00000000000E0732 class='madVR' client=3840x1606 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:35:12.821 [pid 2240 tid 25688] reshade_reloaded_effects: runtime=0000023B143A24B0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:35:30.617 [pid 2240 tid  1364] RUN rotgraph
+07:35:30.619 [pid 2240 tid  1364] rotgraph !FilterGraph 0000023B64E32B80 pid 000008c0 (MPC-HC): QI(IFilterGraph) hr=0x00000000
+07:35:30.619 [pid 2240 tid  1364]   filter 'madVR'  <== CLSID_madVR
+07:35:30.619 [pid 2240 tid  1364]   QI(IMadVRInfo) hr=0x00000000
+07:35:30.619 [pid 2240 tid  1364] CAPTURED live madVR filter 0000023B6DEF2148 via ROT
+07:35:30.619 [pid 2240 tid  1364]   filter 'LAV Video Decoder (internal)'
+07:35:30.619 [pid 2240 tid  1364]   filter 'LAV Splitter Source (internal)'
+07:35:30.619 [pid 2240 tid  1364] rotgraph !FilterGraph 0000023B64E33DF0 pid 000008c0 (MPC-HC): QI(IFilterGraph) hr=0x00000000
+07:35:30.619 [pid 2240 tid  1364]   filter 'EVRCP - Preview Window'
+07:35:30.619 [pid 2240 tid  1364]   filter 'LAV Video Decoder (internal)'
+07:35:30.619 [pid 2240 tid  1364]   filter 'LAV Splitter Source (internal)'
+07:35:34.626 [pid 2240 tid  1364] RUN info
+07:35:34.626 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:35:34.626 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:35:34.626 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:35:34.626 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:35:34.626 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:35:34.626 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:35:34.626 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:35:34.626 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (0,3,3840,1603)
+07:35:34.626 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:35:34.626 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:35:34.626 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.4206
+07:35:34.626 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:35:34.626 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:35:34.626 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:35:34.626 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:35:38.633 [pid 2240 tid  1364] RUN settings
+07:35:38.633 [pid 2240 tid  1364] settings revision=319
+07:35:38.633 [pid 2240 tid  1364] settings walk done
+07:35:55.867 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" Zoom
+07:35:55.867 [pid 2240 tid  1364] active processing\Profile Group 1 / Zoom = 0 (autoselected=1)
+07:35:55.868 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" "Format Wechsel"
+07:35:55.868 [pid 2240 tid  1364] active processing\Profile Group 1 / Format Wechsel = 1 (autoselected=1)
+07:35:57.873 [pid 2240 tid  1364] RUN activate "processing\Profile Group 1" Zoom
+07:35:57.873 [pid 2240 tid  1364] activate processing\Profile Group 1 / Zoom -> 1; isActive=1 autoselected=0 revision=321
+07:36:03.484 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" Zoom
+07:36:03.484 [pid 2240 tid  1364] active processing\Profile Group 1 / Zoom = 1 (autoselected=0)
+07:36:03.484 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" "Format Wechsel"
+07:36:03.484 [pid 2240 tid  1364] active processing\Profile Group 1 / Format Wechsel = 0 (autoselected=0)
+07:36:03.484 [pid 2240 tid  1364] RUN info
+07:36:03.484 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:36:03.484 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:36:03.484 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:36:03.484 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:36:03.484 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:36:03.484 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:36:03.484 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:36:03.484 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (0,3,3840,1603)
+07:36:03.484 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:36:03.484 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:36:03.484 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.4363
+07:36:03.484 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:36:03.484 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:36:03.484 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:36:03.484 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:36:10.704 [pid 2240 tid  1364] RUN activate "processing\Profile Group 1" "Format Wechsel"
+07:36:10.704 [pid 2240 tid  1364] activate processing\Profile Group 1 / Format Wechsel -> 1; isActive=1 autoselected=0 revision=323
+07:36:20.325 [pid 2240 tid  1364] RUN auto "processing\Profile Group 1"
+07:36:20.325 [pid 2240 tid  1364] autoselect processing\Profile Group 1 -> 1; autoselected=1
+07:36:20.325 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" Zoom
+07:36:20.325 [pid 2240 tid  1364] active processing\Profile Group 1 / Zoom = 0 (autoselected=1)
+07:36:20.325 [pid 2240 tid  1364] RUN active "processing\Profile Group 1" "Format Wechsel"
+07:36:20.325 [pid 2240 tid  1364] active processing\Profile Group 1 / Format Wechsel = 1 (autoselected=1)
+07:36:33.350 [pid 2240 tid  1364] RUN activate "processing\Profile Group 1" Zoom
+07:36:33.351 [pid 2240 tid  1364] activate processing\Profile Group 1 / Zoom -> 1; isActive=1 autoselected=0 revision=326
+07:36:36.356 [pid 2240 tid  1364] RUN get reduceBigBars
+07:36:36.356 [pid 2240 tid  1364] get reduceBigBars = bool -1
+07:36:39.363 [pid 2240 tid  1364] RUN activate "processing\Profile Group 1" "Format Wechsel"
+07:36:39.363 [pid 2240 tid  1364] activate processing\Profile Group 1 / Format Wechsel -> 1; isActive=1 autoselected=0 revision=328
+07:36:42.368 [pid 2240 tid  1364] RUN get reduceBigBars
+07:36:42.368 [pid 2240 tid  1364] get reduceBigBars = bool 0
+07:36:45.372 [pid 2240 tid  1364] RUN auto "processing\Profile Group 1"
+07:36:45.372 [pid 2240 tid  1364] autoselect processing\Profile Group 1 -> 1; autoselected=1
+07:36:48.379 [pid 2240 tid  1364] RUN info
+07:36:48.379 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:36:48.379 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:36:48.379 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:36:48.379 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:36:48.379 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:36:48.379 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:36:48.379 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:36:48.379 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (0,3,3840,1603)
+07:36:48.379 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:36:48.379 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:36:48.380 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.3914
+07:36:48.380 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:36:48.380 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:36:48.380 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:36:48.380 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:36:51.588 [pid 2240 tid  1364] RUN zx 1.2
+07:36:51.588 [pid 2240 tid  1364] zx 1.2 -> hr=0x00000000
+07:36:51.588 [pid 2240 tid  1364] RUN zy 1.2
+07:36:51.588 [pid 2240 tid  1364] zy 1.2 -> hr=0x00000000
+07:36:56.600 [pid 2240 tid  1364] RUN info
+07:36:56.600 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:36:56.600 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:36:56.600 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:36:56.600 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:36:56.600 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:36:56.600 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:36:56.600 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:36:56.600 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (-384,-157,4224,1763)
+07:36:56.601 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:36:56.601 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:36:56.601 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.4544
+07:36:56.601 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:36:56.601 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:36:56.601 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:36:56.601 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:36:59.806 [pid 2240 tid  1364] RUN zx 1.0
+07:36:59.806 [pid 2240 tid  1364] zx 1.0 -> hr=0x00000000
+07:36:59.806 [pid 2240 tid  1364] RUN zy 1.0
+07:36:59.806 [pid 2240 tid  1364] zy 1.0 -> hr=0x00000000
+07:37:03.814 [pid 2240 tid  1364] RUN zoom 50%
+07:37:03.814 [pid 2240 tid  1364] zoom 50% -> hr=0x00000000
+07:37:08.822 [pid 2240 tid  1364] RUN info
+07:37:08.822 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:37:08.822 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:37:08.822 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:37:08.822 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:37:08.822 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:37:08.822 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:37:08.823 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:37:08.823 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (1440,603,2400,1003)
+07:37:08.823 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:37:08.823 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:37:08.823 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.4334
+07:37:08.823 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:37:08.823 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:37:08.823 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:37:08.823 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:37:11.828 [pid 2240 tid  1364] RUN zoom autoDetect
+07:37:11.828 [pid 2240 tid  1364] zoom autoDetect -> hr=0x00000000
+07:37:16.838 [pid 2240 tid  1364] RUN info
+07:37:16.838 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:37:16.838 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:37:16.838 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:37:16.838 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:37:16.838 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:37:16.838 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:37:16.838 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:37:16.839 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (1440,603,2400,1003)
+07:37:16.839 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:37:16.839 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:37:16.839 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.4548
+07:37:16.839 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:37:16.839 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:37:16.839 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:37:16.839 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:37:27.454 [pid 2240 tid  1364] RUN zoom touchInside
+07:37:27.454 [pid 2240 tid  1364] zoom touchInside -> hr=0x00000000
+07:37:32.465 [pid 2240 tid  1364] RUN info
+07:37:32.465 [pid 2240 tid  1364] info version                hr=0x00000000 '0.92.17.0'
+07:37:32.465 [pid 2240 tid  1364] info yuvMatrix              hr=0x00000000 'TV.709'
+07:37:32.465 [pid 2240 tid  1364] info originalVideoSize      hr=0x00000000 1920x1080
+07:37:32.465 [pid 2240 tid  1364] info arAdjustedVideoSize    hr=0x00000000 1920x1080
+07:37:32.465 [pid 2240 tid  1364] info displayModeSize        hr=0x00000000 3840x1606
+07:37:32.465 [pid 2240 tid  1364] info videoCropRect          hr=0x00000000 (0,140,1919,939)
+07:37:32.466 [pid 2240 tid  1364] info videoOutputRect        hr=0x00000000 (0,0,2855,1606)
+07:37:32.466 [pid 2240 tid  1364] info croppedVideoOutputRect hr=0x00000000 (0,3,3840,1603)
+07:37:32.466 [pid 2240 tid  1364] info fullscreenRect         hr=0x00000000 (0,0,3840,1606)
+07:37:32.466 [pid 2240 tid  1364] info frameRate              hr=0x00000000 417083 (23.9760 fps)
+07:37:32.466 [pid 2240 tid  1364] info refreshRate            hr=0x00000000 8.2855
+07:37:32.466 [pid 2240 tid  1364] info hdrOutput              hr=0x00000000 false
+07:37:32.466 [pid 2240 tid  1364] info exclusiveModeActive    hr=0x00000000 false
+07:37:32.466 [pid 2240 tid  1364] info dxvaDecodingActive     hr=0x00000000 false
+07:37:32.466 [pid 2240 tid  1364] info dxvaScalingActive      hr=0x00000000 false
+07:37:36.674 [pid 2240 tid  1364] RUN release
+07:37:36.674 [pid 2240 tid  1364] released live filter reference, refcount now 19

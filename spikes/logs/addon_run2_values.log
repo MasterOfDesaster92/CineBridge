@@ -1,0 +1,26 @@
+07:33:47.015 [pid 21968 tid 23840] === add-on attached; madVR64.ax already loaded=no
+07:33:47.501 [pid 21968 tid 23840] reshade_reloaded_effects: runtime=0000025AD1B61200 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:33:47.503 [pid 21968 tid 23840] reshade_present: new runtime 0000025AD1B61200 hwnd=0000000000120806 class='AfxWnd140su' client=158x85 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:33:48.093 [pid 21968 tid 23816] reshade_reloaded_effects: runtime=0000025AE4EFA2E0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:33:48.096 [pid 21968 tid 23816] reshade_present: new runtime 0000025AE4EFA2E0 hwnd=000000000005082E class='madVR' client=3840x1606 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:33:48.440 [pid 21968 tid 23816] reshade_reloaded_effects: runtime=0000025AE4EFA2E0 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:34:06.698 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uset a6DF 4
+07:34:06.699 [pid 21968 tid 23816] uset a6DF: before=2 requested=4 readback=4
+07:34:10.723 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uset a6DF 0
+07:34:10.723 [pid 21968 tid 23816] uset a6DF: before=4 requested=0 readback=0
+07:34:14.769 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) setpreset "C:\Program Files\MPC-HC\NZ9 Rauschen.ini"
+07:34:14.770 [pid 21968 tid 23816] setpreset: before='C:\Program Files\MPC-HC\JVC NZ9.ini' requested='C:\Program Files\MPC-HC\NZ9 Rauschen.ini' after='C:\Program Files\MPC-HC\NZ9 Rauschen.ini'
+07:34:18.796 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) preset
+07:34:18.796 [pid 21968 tid 23816] preset: current='C:\Program Files\MPC-HC\NZ9 Rauschen.ini'
+07:34:18.796 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uget a6DF
+07:34:18.796 [pid 21968 tid 23816] uget a6DF = 3
+07:34:18.796 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uget a609
+07:34:18.796 [pid 21968 tid 23816] uget a609 = 1
+07:34:22.811 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) setpreset "C:\Program Files\MPC-HC\JVC NZ9.ini"
+07:34:22.812 [pid 21968 tid 23816] setpreset: before='C:\Program Files\MPC-HC\NZ9 Rauschen.ini' requested='C:\Program Files\MPC-HC\JVC NZ9.ini' after='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:34:26.705 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) preset
+07:34:26.705 [pid 21968 tid 23816] preset: current='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:34:26.705 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uget a6DF
+07:34:26.705 [pid 21968 tid 23816] uget a6DF = 0
+07:34:26.705 [pid 21968 tid 23816] RUN (runtime 0000025AE4EFA2E0) uget a609
+07:34:26.705 [pid 21968 tid 23816] uget a609 = 3

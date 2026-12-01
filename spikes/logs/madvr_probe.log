@@ -1,0 +1,82 @@
+pid=23816 CoCreateInstance(CLSID_madVR) hr=0x00000000
+IMadVRInfo version='0.92.17.0'
+QueryInterface(IMadVRSettings2) hr=0x00000000
+settings revision=318
+ROOT '' enumFolders[0]=0 err=2 id=''
+ROOT 'devices' enumFolders[0]=1 err=0 id='5AAC80CA3AC9C7CF'
+folder 'devices\5AAC80CA3AC9C7CF' (IMF ISP Elite MK3)
+folder 'devices\5AAC80CA3AC9C7CF\5AAC80CAE84AC5CB' (identification 1)
+folder 'devices\5AAC80CA3AC9C7CF\5C45918C4B0820F6' (identification 2)
+folder 'devices\5AAC80CA3AC9C7CF\5C4592177A9E442B' (identification 3)
+folder 'devices\5AAC80CA3AC9C7CF\5C4593259B1B323C' (identification 4)
+folder 'devices\5AAC80CA3AC9C7CF\5C45935841EAC18C' (identification 5)
+folder 'devices\5AAC80CA3AC9C7CF\5D3179A6B5C190DB' (identification 6)
+folder 'devices\5AAC80CA3AC9C7CF\5D3CB0C7DD5E99E1' (identification 7)
+folder 'devices\5AAC80CA3AC9C7CF\5D5A4AF3916F30BB' (identification 8)
+folder 'devices\5AAC80CA3AC9C7CF\properties' (properties)
+folder 'devices\5AAC80CA3AC9C7CF\calibration' (calibration)
+folder 'devices\5AAC80CA3AC9C7CF\displayModes' (display modes)
+folder 'devices\5AAC80CA3AC9C7CF\colorGamma' (color & gamma)
+folder 'devices\5AAC80CA3AC9C7CF\hdr' (hdr)
+folder 'devices\5AAC80CA3AC9C7CF\screenConfig' (screen config)
+folder 'devices\5AAE7716C781C1C1' (Generic PnP Monitor)
+folder 'devices\5AAE7716C781C1C1\5AAE77161502C3C5' (identification)
+folder 'devices\5AAE7716C781C1C1\properties' (properties)
+folder 'devices\5AAE7716C781C1C1\calibration' (calibration)
+folder 'devices\5AAE7716C781C1C1\displayModes' (display modes)
+folder 'devices\5AAE7716C781C1C1\colorGamma' (color & gamma)
+folder 'devices\5AAE7716C781C1C1\hdr' (hdr)
+folder 'devices\5AAE7716C781C1C1\screenConfig' (screen config)
+folder 'devices\5B6D766C6EB563BE' (Generic PnP Monitor (1))
+folder 'devices\5B6D766C6EB563BE\5B6D766C8A1FF363' (identification)
+folder 'devices\5B6D766C6EB563BE\properties' (properties)
+folder 'devices\5B6D766C6EB563BE\calibration' (calibration)
+folder 'devices\5B6D766C6EB563BE\displayModes' (display modes)
+folder 'devices\5B6D766C6EB563BE\colorGamma' (color & gamma)
+folder 'devices\5B6D766C6EB563BE\hdr' (hdr)
+folder 'devices\5B6D766C6EB563BE\screenConfig' (screen config)
+folder 'devices\5C517A3D8D7DABB5' (Generic PnP Monitor (2))
+folder 'devices\5C517A3D8D7DABB5\5C517A3D69D73B68' (identification)
+folder 'devices\5C517A3D8D7DABB5\properties' (properties)
+folder 'devices\5C517A3D8D7DABB5\calibration' (calibration)
+folder 'devices\5C517A3D8D7DABB5\displayModes' (display modes)
+folder 'devices\5C517A3D8D7DABB5\colorGamma' (color & gamma)
+folder 'devices\5C517A3D8D7DABB5\hdr' (hdr)
+folder 'devices\5C517A3D8D7DABB5\screenConfig' (screen config)
+ROOT 'processing' enumFolders[0]=1 err=0 id='deinterlacing'
+PROFILEGROUP path='processing\Main Processing' autoselected=1 keyToggleProfiles='' autoselectRules='If (srcWidth >= 5000)
+    "Sharp 2"
+else 
+    "FullHD"
+'
+  PROFILE 'Sharp 2' active=1 keyActivateProfile='' activateCmdline='' deactivateCmdline=''
+  PROFILE 'FullHD' active=0 keyActivateProfile='' activateCmdline='' deactivateCmdline=''
+PROFILEGROUP path='processing\Profile Group 1' autoselected=1 keyToggleProfiles='' autoselectRules=''
+  PROFILE 'Format Wechsel' active=1 keyActivateProfile='O' activateCmdline='' deactivateCmdline=''
+  PROFILE 'Zoom' active=0 keyActivateProfile='U' activateCmdline='' deactivateCmdline=''
+folder 'processing\deinterlacing' (deinterlacing)
+folder 'processing\ProfileRoot{artifactRemoval+enhancements}' (Main Processing)
+folder 'processing\ProfileRoot{artifactRemoval+enhancements}\Profile1{artifactRemoval+enhancements}' (Sharp 2)
+folder 'processing\ProfileRoot{artifactRemoval+enhancements}\Profile2{artifactRemoval+enhancements}' (FullHD)
+folder 'processing\ProfileRoot{zoomControl}' (Profile Group 1)
+folder 'processing\ProfileRoot{zoomControl}\Profile1{zoomControl}' (Format Wechsel)
+folder 'processing\ProfileRoot{zoomControl}\Profile2{zoomControl}' (Zoom)
+ROOT 'scalingParent' enumFolders[0]=1 err=0 id='chromaUp'
+folder 'scalingParent\chromaUp' (chroma upscaling)
+folder 'scalingParent\lumaDown' (image downscaling)
+folder 'scalingParent\lumaUp' (image upscaling)
+folder 'scalingParent\upRefine' (upscaling refinement)
+ROOT 'rendering' enumFolders[0]=1 err=0 id='basicRendering'
+folder 'rendering\basicRendering' (general settings)
+folder 'rendering\windowedTweaks' (windowed mode)
+folder 'rendering\exclusiveSettings' (exclusive mode)
+folder 'rendering\3dSettings' (stereo 3d)
+folder 'rendering\smoothMotion' (smooth motion)
+folder 'rendering\dithering' (dithering)
+folder 'rendering\screenshots' (screenshots)
+folder 'rendering\tradeQuality' (trade quality for performance)
+ROOT 'ui' enumFolders[0]=0 err=2 id=''
+uikeyskeysOnlyIfFocused / keyDebugOsd:
+  keysOnlyIfFocused=-1
+  keyDebugOsd='Ctrl+J'
+instance alive for 0 s

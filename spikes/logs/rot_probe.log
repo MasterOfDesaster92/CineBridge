@@ -1,0 +1,4 @@
+﻿out-of-process ROT probe, pid=2540
+rotgraph !FilterGraph 0000021C5DA6CE30 pid 0000632c (MPC-HC): QI(IFilterGraph) hr=0x80004002
+rotgraph !FilterGraph 0000021C5DA85A70 pid 0000632c (MPC-HC): QI(IFilterGraph) hr=0x80004002
+captured=no

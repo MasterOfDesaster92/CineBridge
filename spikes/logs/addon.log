@@ -1,0 +1,6 @@
+07:37:56.957 [pid 25388 tid 15936] === add-on attached; madVR64.ax already loaded=no
+07:37:57.442 [pid 25388 tid 15936] reshade_reloaded_effects: runtime=0000021C5AD8B0A0 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:37:57.445 [pid 25388 tid 15936] reshade_present: new runtime 0000021C5AD8B0A0 hwnd=00000000000C0746 class='AfxWnd140su' client=158x85 preset='C:\Program Files\MPC-HC\ReShadePreset.ini'
+07:37:58.116 [pid 25388 tid 15872] reshade_reloaded_effects: runtime=0000021C0DC96510 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:37:58.119 [pid 25388 tid 15872] reshade_present: new runtime 0000021C0DC96510 hwnd=00000000000C06D2 class='madVR' client=3840x1606 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
+07:37:58.431 [pid 25388 tid 15872] reshade_reloaded_effects: runtime=0000021C0DC96510 preset='C:\Program Files\MPC-HC\JVC NZ9.ini'
