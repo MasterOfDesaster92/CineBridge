@@ -1,0 +1,37 @@
+name: Companion
+
+on:
+  push:
+    paths: ['companion/**', '.github/workflows/companion.yml']
+  pull_request:
+    paths: ['companion/**', '.github/workflows/companion.yml']
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: companion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Bauen
+        run: dotnet build CineBridge.Companion.sln -c Release
+      - name: Testen
+        run: dotnet test CineBridge.Companion.sln -c Release --no-build
+      - name: Veröffentlichen (Einzeldatei, win-x64)
+        run: dotnet publish src/CineBridge.Companion -c Release -o publish
+      - name: Add-on-Simulator veröffentlichen
+        run: dotnet publish tools/AddonSimulator -c Release -o publish-sim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinebridge-companion-win-x64
+          path: |
+            companion/publish/CineBridge.Companion.exe
+            companion/install/*.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinebridge-addon-simulator
+          path: companion/publish-sim

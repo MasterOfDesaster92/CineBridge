@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C619A176-4E99-48DF-8218-CB175026A745}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineBridge.Core", "src\CineBridge.Core\CineBridge.Core.csproj", "{3978FBD9-7681-4817-9292-253FCC0B7D3F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{22FB5C53-C4F4-4955-A684-6547062A856B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddonSimulator", "tools\AddonSimulator\AddonSimulator.csproj", "{CE79E963-CEDD-460A-A6A0-B1D4A59D4570}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{3A23AF3B-C055-4658-B6C1-5DBACE3F00F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineBridge.Core.Tests", "tests\CineBridge.Core.Tests\CineBridge.Core.Tests.csproj", "{6AD437E3-8B39-43FD-AF8B-A3CE7D872812}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineBridge.Companion", "src\CineBridge.Companion\CineBridge.Companion.csproj", "{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3978FBD9-7681-4817-9292-253FCC0B7D3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3978FBD9-7681-4817-9292-253FCC0B7D3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3978FBD9-7681-4817-9292-253FCC0B7D3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3978FBD9-7681-4817-9292-253FCC0B7D3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE79E963-CEDD-460A-A6A0-B1D4A59D4570}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE79E963-CEDD-460A-A6A0-B1D4A59D4570}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE79E963-CEDD-460A-A6A0-B1D4A59D4570}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE79E963-CEDD-460A-A6A0-B1D4A59D4570}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AD437E3-8B39-43FD-AF8B-A3CE7D872812}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AD437E3-8B39-43FD-AF8B-A3CE7D872812}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AD437E3-8B39-43FD-AF8B-A3CE7D872812}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AD437E3-8B39-43FD-AF8B-A3CE7D872812}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3978FBD9-7681-4817-9292-253FCC0B7D3F} = {C619A176-4E99-48DF-8218-CB175026A745}
+		{CE79E963-CEDD-460A-A6A0-B1D4A59D4570} = {22FB5C53-C4F4-4955-A684-6547062A856B}
+		{6AD437E3-8B39-43FD-AF8B-A3CE7D872812} = {3A23AF3B-C055-4658-B6C1-5DBACE3F00F1}
+		{71FD7903-9F80-4CB2-87A6-72A1DBBEC1B0} = {C619A176-4E99-48DF-8218-CB175026A745}
+	EndGlobalSection
+EndGlobal

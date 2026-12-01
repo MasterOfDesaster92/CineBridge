@@ -1,0 +1,55 @@
+#1 name=a168 type=int[1x1] value=1 ui_type='combo' ui_label='Ansicht' ui_category='DARSTELLUNG' ui_items='Original|Normal' source='' min=- max=-
+#2 name=a4A5 type=int[1x1] value=3 ui_type='combo' ui_label='Monitoring-Ansicht' ui_category='DARSTELLUNG' ui_items='Original|Normal|SideBySide|SideBySide-mirror|SplitScreen' source='' min=- max=-
+#3 name=a6DE type=bool[1x1] value=0 ui_type='checkbox' ui_label='Aktiviere Monitoring-Ansicht' ui_category='DARSTELLUNG' ui_items='' source='' min=- max=-
+#4 name=a608 type=int[1x1] value=2 ui_type='combo' ui_label='Schwarzwert Optimierung' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#5 name=a5BB type=int[1x1] value=1 ui_type='combo' ui_label='Mittlere Helligkeit erhöhen' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|hell|sehr hell' source='' min=- max=-
+#6 name=a609 type=int[1x1] value=3 ui_type='combo' ui_label='Highligths verstärken' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#7 name=a60A type=int[1x1] value=2 ui_type='combo' ui_label='Farbsättigung erhöhen' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#8 name=a6DF type=int[1x1] value=2 ui_type='combo' ui_label='Rauschfilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#9 name=a731 type=int[1x1] value=2 ui_type='combo' ui_label='Klarheit' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#10 name=a6E0 type=int[1x1] value=2 ui_type='combo' ui_label='Schärfefilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#11 name=a791 type=int[1x1] value=0 ui_type='combo' ui_label='Bandingfilter' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#12 name=a8AE type=int[1x1] value=0 ui_type='combo' ui_label='Bildstabilisierung' ui_category='EINFACHE KONFIGURATION' ui_items='AUS|gering|mittel|stark|sehr stark' source='' min=- max=-
+#13 name=a672 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Schwarzwert Optimierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#14 name=a60B type=bool[1x1] value=1 ui_type='checkbox' ui_label='Mittlere Helligkeit erhöhen' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#15 name=a673 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Highligths verstärken' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#16 name=a674 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Farbsättigung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#17 name=a60C type=bool[1x1] value=1 ui_type='checkbox' ui_label='Rauschfilter' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#18 name=a657 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Klarheit' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#19 name=a60D type=bool[1x1] value=1 ui_type='checkbox' ui_label='Schärfefilter' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#20 name=a84A type=bool[1x1] value=1 ui_type='checkbox' ui_label='Bandingfilter ' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#21 name=a852 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Bildstabilisierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#22 name=a803 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Extra-HLKicker 2.0' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#23 name=a918 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Extra-Dimming Korrektur' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#24 name=a73A type=bool[1x1] value=0 ui_type='checkbox' ui_label='Extra-Entsättigung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#25 name=a792 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Extra-Kalibrierung' ui_category='FUNKTIONEN Aktiveren/Deaktivieren' ui_items='' source='' min=- max=-
+#26 name=a919 type=bool[1x1] value=0 ui_type='a8AF' ui_label='Element:Funktions-Indikatoren  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#27 name=a998 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Kontrast  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#28 name=a9C5 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Element:Luminanz-Histogramme  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#29 name=a948 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Farbsättigung  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#30 name=a95E type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Details  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#31 name=a9CC type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Details-Klarheit ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#32 name=a949 type=bool[1x1] value=0 ui_type='checkbox' ui_label='Elemente:Stabilisierung  ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#33 name=a9A2 type=bool[1x1] value=1 ui_type='checkbox' ui_label='Element:Stabilisierung-Oszy ' ui_category='DARSTELLUNG-MONITORING' ui_items='' source='' min=- max=-
+#34 name=a72A type=int[1x1] value=1 ui_type='combo' ui_label='Monitoring-Ansicht' ui_category='DARSTELLUNG-MONITORING' ui_items='Gross|Kompakt|Hintergrund' source='' min=- max=-
+#35 name=a5BD type=int[1x1] value=1 ui_type='combo' ui_label='Mode' ui_category='EXTRA-HighLightKicker 2.0' ui_items='Beamer|Shader' source='' min=- max=-
+#36 name=a686 type=int[1x1] value=35 ui_type='slider' ui_label='Gain Rot' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+#37 name=a687 type=int[1x1] value=0 ui_type='slider' ui_label='Gain Grün' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+#38 name=a688 type=int[1x1] value=40 ui_type='slider' ui_label='Gain Blau' ui_category='EXTRA-HighLightKicker 2.0' ui_items='' source='' min=0.000000 max=100.000000
+#39 name=a5BE type=int[1x1] value=3 ui_type='slider' ui_label='Limit Fade2Black' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=20.000000
+#40 name=a371 type=int[1x1] value=0 ui_type='combo' ui_label='Dimming Kompensation' ui_category='EXTRA-Laser Dimming' ui_items='AUS|JVC NZ8 LD Off|JVC NZ8 LD1|JVC NZ8 LD2|JVC NZ8 LD3' source='' min=- max=-
+#41 name=a5BF type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Rot' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+#42 name=a5C0 type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Grün' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+#43 name=a5C1 type=int[1x1] value=100 ui_type='slider' ui_label='Faktor Blau' ui_category='EXTRA-Laser Dimming' ui_items='' source='' min=0.000000 max=200.000000
+#44 name=a744 type=int[1x1] value=0 ui_type='slider' ui_label='Luminanz:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+#45 name=a5C2 type=float[1x1] value=10 ui_type='slider' ui_label='Luminanz:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+#46 name=a79E type=float[1x1] value=0 ui_type='slider' ui_label='Luminanz:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+#47 name=a6CE type=float[1x1] value=0 ui_type='slider' ui_label='Rot:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+#48 name=a5B2 type=float[1x1] value=10 ui_type='slider' ui_label='Rot:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+#49 name=a783 type=float[1x1] value=0 ui_type='slider' ui_label='Rot:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+#50 name=a782 type=float[1x1] value=0 ui_type='slider' ui_label='Grün:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+#51 name=a656 type=float[1x1] value=10 ui_type='slider' ui_label='Grün:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+#52 name=a848 type=float[1x1] value=0 ui_type='slider' ui_label='Grün:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
+#53 name=a72C type=float[1x1] value=0 ui_type='slider' ui_label='Blau:Schwarzwert' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-20.000000 max=20.000000
+#54 name=a5F8 type=float[1x1] value=10 ui_type='slider' ui_label='Blau:Ort der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=0.000000 max=255.000000
+#55 name=a7F0 type=float[1x1] value=0 ui_type='slider' ui_label='Blau:Stärke der Gammaanhebung' ui_category='EXTRA-Schwarzwert-Tuning' ui_items='' source='' min=-50.000000 max=50.000000
