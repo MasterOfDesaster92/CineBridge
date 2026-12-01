@@ -15,7 +15,7 @@ set(RESHADE_INCLUDE_DIR "" CACHE PATH "ReShade-Header (Ordner mit reshade.hpp); 
 add_library(cinebridge_core STATIC
     src/protocol.cpp
     src/model.cpp
-    )
+    src/madvr_plan.cpp)
 target_include_directories(cinebridge_core PUBLIC src)
 if(MSVC)
     target_compile_options(cinebridge_core PRIVATE /W4 /utf-8)
@@ -30,7 +30,8 @@ if(CINEBRIDGE_BUILD_TESTS)
         tests/test_json.cpp
         tests/test_queue.cpp
         tests/test_protocol.cpp
-        tests/test_model.cpp)
+        tests/test_model.cpp
+        tests/test_madvr_plan.cpp)
     target_link_libraries(cinebridge_tests PRIVATE cinebridge_core)
     target_include_directories(cinebridge_tests PRIVATE tests)
     if(MSVC)
@@ -66,6 +67,7 @@ if(WIN32)
     add_library(cinebridge_addon MODULE
         src/main.cpp
         src/log.cpp
+        src/hub.cpp
         src/pipe_client.cpp
         src/reshade_host.cpp
         src/madvr_host.cpp)
@@ -76,6 +78,6 @@ if(WIN32)
     target_include_directories(cinebridge_addon PRIVATE src "${_reshade_inc}")
     target_compile_definitions(cinebridge_addon PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX
         CINEBRIDGE_VERSION="${PROJECT_VERSION}")
-    target_link_libraries(cinebridge_addon PRIVATE cinebridge_core strmiids ole32 uuid oleaut32 user32 psapi)
+    target_link_libraries(cinebridge_addon PRIVATE cinebridge_core strmiids ole32 uuid oleaut32 user32 psapi version shell32)
     target_compile_options(cinebridge_addon PRIVATE /W4 /utf-8 /EHsc)
 endif()

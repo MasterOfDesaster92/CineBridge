@@ -1,0 +1,41 @@
+name: addon
+
+on:
+  push:
+    paths: ["addon/**", ".github/workflows/addon.yml"]
+  pull_request:
+    paths: ["addon/**", ".github/workflows/addon.yml"]
+
+jobs:
+  unit-tests-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Konfigurieren und bauen (nur portabler Kern)
+        run: |
+          cmake -S addon -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+      - name: Unit-Tests
+        run: ctest --test-dir build --output-on-failure
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Konfigurieren (MSVC x64, ReShade-Header v6.3.3 per FetchContent)
+        run: cmake -S addon -B build -A x64
+      - name: Bauen
+        run: cmake --build build --config Release --parallel
+      - name: Unit-Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Artefakt prüfen
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem -Recurse build -Filter cinebridge.addon64 | Select-Object -First 1
+          if (-not $f) { throw "cinebridge.addon64 wurde nicht gebaut" }
+          "{0}  {1} Byte" -f $f.FullName, $f.Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinebridge-addon64
+          path: build/**/cinebridge.addon64
+          if-no-files-found: error
