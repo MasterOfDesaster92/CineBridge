@@ -29,8 +29,11 @@ dotnet publish companion/src/CineBridge.Companion -c Release -o publish   # Einz
 4. In MPC-HC das Web-Interface aktivieren (Optionen → Player → Web-Interface, Port 13579), damit Datei,
    Status und Position gemeldet werden.
 
-Der Task startet den Companion bei der Anmeldung und nach einem Absturz neu (Unbehandelte Ausnahme → Exit-Code 1).
-Eine zweite Instanz beendet sich sofort.
+Der Task startet den Companion bei der Anmeldung und prüft danach jede Minute: Läuft er nicht (Absturz oder
+beendet), wird er neu gestartet. Eine zweite Instanz beendet sich sofort.
+
+Das gilt auch nach „Beenden“ im Tray. Soll er aus bleiben, die Aufgabe „CineBridge Companion“ in der
+Aufgabenplanung deaktivieren.
 
 ## Konfiguration
 
