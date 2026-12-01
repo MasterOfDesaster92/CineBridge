@@ -1,0 +1,80 @@
+set_shader_value:
+  fields:
+    config_entry_id: &entry
+      required: false
+      selector:
+        config_entry:
+          integration: cinebridge
+    uniform:
+      selector:
+        text:
+    effect:
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    value:
+      required: true
+      selector:
+        object:
+set_technique:
+  fields:
+    config_entry_id: *entry
+    technique:
+      selector:
+        text:
+    effect:
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    enabled:
+      required: true
+      selector:
+        boolean:
+save_preset:
+  fields:
+    config_entry_id: *entry
+madvr_set_zoom:
+  fields:
+    config_entry_id: *entry
+    mode:
+      selector:
+        text:
+    factor_x: &num
+      selector:
+        number:
+          mode: box
+          step: any
+          min: -1000
+          max: 1000
+    factor_y: *num
+    align_x: *num
+    align_y: *num
+    offset_x: *num
+    offset_y: *num
+    ar_override: *num
+madvr_osd_message:
+  fields:
+    config_entry_id: *entry
+    text:
+      required: true
+      selector:
+        text:
+    duration_ms:
+      default: 3000
+      selector:
+        number:
+          min: 100
+          max: 60000
+          unit_of_measurement: ms
+send_key:
+  fields:
+    config_entry_id: *entry
+    keys:
+      required: true
+      example: ctrl+j
+      selector:
+        text:
