@@ -411,6 +411,12 @@ Result cmd_profile(const protocol::Command& c, bool activate) {
         return Result::failure(err::Failed);
     }
     GroupState st = group_state(s.get(), *g);  // tatsächlichen Zustand zurücklesen
+    // Zwischenspeicher angleichen, damit die nächste Abfragerunde dieselbe Änderung nicht noch einmal meldet
+    auto known = std::find_if(g_last_groups.begin(), g_last_groups.end(), [&](const GroupState& o) { return o.path == st.path; });
+    if (known != g_last_groups.end()) {
+        known->active = st.active;
+        known->autoselect = st.autoselect;
+    }
     send_profile_event(st);
     return Result::success(group_json(st));
 }
