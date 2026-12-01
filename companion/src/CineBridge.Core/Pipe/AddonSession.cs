@@ -14,6 +14,7 @@ public sealed class AddonSession : IDisposable
 
     public bool HelloReceived { get; set; }
     public bool SnapshotReceived { get; set; }
+    public volatile bool MadvrGroupsReceived;
     public int? AddonPid { get; set; }
     public CancellationToken Token => _cts.Token;
 

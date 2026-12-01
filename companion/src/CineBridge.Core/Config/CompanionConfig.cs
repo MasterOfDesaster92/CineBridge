@@ -32,6 +32,9 @@ public sealed class CompanionConfig
     /// </summary>
     public List<string> CategoryFilter { get; set; } = new();
 
+    /// <summary>Nur Parameter und Techniken dieser Effektdateien an HA melden. Leer = alle.</summary>
+    public List<string> EffectFilter { get; set; } = new();
+
     public int MpcHcWebPort { get; set; } = 13579;
     public string MpcHcProcess { get; set; } = "mpc-hc64";
     public bool MdnsEnabled { get; set; } = true;

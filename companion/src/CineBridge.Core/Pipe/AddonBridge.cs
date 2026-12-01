@@ -53,7 +53,7 @@ public sealed class AddonBridge
         switch (type)
         {
             case "snapshot": OnSnapshot(session, msg); break;
-            case "event": _store.Apply(PipeEventTranslator.ToOps(msg)); break;
+            case "event": OnEvent(session, msg); break;
             case "ack": OnAck(msg); break;
             case "log": OnLog(msg); break;
             default: _log.LogDebug("Unbekannter Pipe-Nachrichtentyp '{Type}' ignoriert", type); break;
@@ -94,9 +94,41 @@ public sealed class AddonBridge
             if (!session.SnapshotReceived)
             {
                 _log.LogInformation("Kein Snapshot nach hello, fordere get_snapshot an");
-                await session.SendLineAsync(new JsonObject
-                    { ["type"] = "cmd", ["req"] = Interlocked.Increment(ref _nextReq), ["cmd"] = "get_snapshot" }.ToJsonString())
-                    .ConfigureAwait(false);
+                await RequestSnapshotAsync(session).ConfigureAwait(false);
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { _log.LogDebug(ex, "get_snapshot konnte nicht gesendet werden"); }
+    }
+
+    private Task RequestSnapshotAsync(AddonSession session) =>
+        session.SendLineAsync(new JsonObject
+            { ["type"] = "cmd", ["req"] = Interlocked.Increment(ref _nextReq), ["cmd"] = "get_snapshot" }.ToJsonString());
+
+    private void OnEvent(AddonSession session, JsonObject msg)
+    {
+        _store.Apply(PipeEventTranslator.ToOps(msg));
+        if ((string?)msg["topic"] == "madvr.available" && msg["available"] is JsonValue v && v.TryGetValue<bool>(out var up) && up)
+        {
+            session.MadvrGroupsReceived = false;
+            _ = Task.Run(() => RefreshMadvrAsync(session));
+        }
+    }
+
+    /// <summary>
+    /// Findet das Add-on madVR erst nach seinem Snapshot, fehlen Profilgruppen, Version und Zoom: das Ereignis
+    /// <c>madvr.available</c> bringt sie nicht mit. Deshalb nachfordern, bis ein Snapshot mit Profilgruppen kommt
+    /// (kurz warten, weil das Add-on seinen Zwischenspeicher erst nach dem Ereignis füllt).
+    /// </summary>
+    private async Task RefreshMadvrAsync(AddonSession session)
+    {
+        try
+        {
+            for (var attempt = 1; attempt <= 5; attempt++)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(500 * attempt), session.Token).ConfigureAwait(false);
+                if (session.MadvrGroupsReceived) return;
+                await RequestSnapshotAsync(session).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException) { }
@@ -106,6 +138,7 @@ public sealed class AddonBridge
     private void OnSnapshot(AddonSession session, JsonObject msg)
     {
         session.SnapshotReceived = true;
+        if (msg["madvr"]?["profile_groups"] is JsonArray) session.MadvrGroupsReceived = true;
         var ops = new List<PatchOp>();
         if (msg["reshade"] is JsonObject r) ops.Add(new PatchOp("reshade", SnapshotFilter.FilterReshade(r, _cfg)));
         if (msg["madvr"] is JsonObject m) ops.Add(new PatchOp("madvr", SnapshotFilter.FilterMadvr(m, _cfg)));

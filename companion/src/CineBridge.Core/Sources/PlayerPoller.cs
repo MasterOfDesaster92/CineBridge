@@ -32,11 +32,12 @@ public static partial class MpcHcVariables
         foreach (Match m in Paragraph().Matches(html))
             vars[m.Groups["k"].Value] = WebUtility.HtmlDecode(m.Groups["v"].Value).Trim();
 
+        // Zuerst die Zahl: "statestring" ist übersetzt (deutsches MPC-HC meldet "Wiedergabe").
         string state = "stopped";
-        if (vars.TryGetValue("statestring", out var ss))
-            state = ss.ToLowerInvariant() switch { "playing" => "playing", "paused" => "paused", _ => "stopped" };
-        else if (vars.TryGetValue("state", out var sc))
+        if (vars.TryGetValue("state", out var sc))
             state = sc switch { "2" => "playing", "1" => "paused", _ => "stopped" };
+        else if (vars.TryGetValue("statestring", out var ss))
+            state = ss.ToLowerInvariant() switch { "playing" => "playing", "paused" => "paused", _ => "stopped" };
 
         var file = vars.GetValueOrDefault("filepath") ?? vars.GetValueOrDefault("file") ?? "";
         return new PlayerInfo(true, state, file, Ms(vars, "position"), Ms(vars, "duration"));
