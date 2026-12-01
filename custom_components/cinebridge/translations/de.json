@@ -40,6 +40,7 @@
     },
     "abort": {
       "already_configured": "Dieser Companion ist bereits eingerichtet.",
+      "cannot_connect": "Der Companion kündigt sich an, aber keine seiner Adressen ist von Home Assistant aus erreichbar.",
       "reauth_successful": "Token aktualisiert.",
       "reconfigure_successful": "Verbindung aktualisiert.",
       "wrong_device": "Unter dieser Adresse antwortet ein anderer Companion."

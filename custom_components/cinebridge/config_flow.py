@@ -22,7 +22,7 @@ from homeassistant.helpers.selector import (
 )
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
-from .client import CannotConnect, InvalidAuth, async_validate
+from .client import CannotConnect, InvalidAuth, async_host_reachable, async_validate
 from .const import (
     CONF_CATEGORIES,
     CONF_MADVR_GROUP,
@@ -92,17 +92,61 @@ class CineBridgeConfigFlow(ConfigFlow, domain=DOMAIN):
 
     # --- Zeroconf ----------------------------------------------------------
 
+    @staticmethod
+    def _candidate_hosts(discovery_info: ZeroconfServiceInfo) -> list[str]:
+        """Angekündigte IPv4-Adressen (ohne Link-Local); `host` zuerst, ohne Duplikate."""
+        hosts: list[str] = []
+        for addr in [discovery_info.host, *(str(a) for a in discovery_info.ip_addresses)]:
+            if ":" in addr or addr.startswith("169.254.") or addr in hosts:
+                continue
+            hosts.append(addr)
+        return hosts
+
+    async def _first_reachable(self, hosts: list[str], port: int) -> str | None:
+        for host in hosts:
+            if await async_host_reachable(host, port):
+                return host
+        return None
+
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> ConfigFlowResult:
-        self._host = discovery_info.host
-        self._port = discovery_info.port or DEFAULT_PORT
-        # Optional: stabile ID im TXT-Record (`id`), sonst erst nach der Anmeldung bekannt.
-        if companion_id := discovery_info.properties.get("id"):
-            await self.async_set_unique_id(companion_id)
-            self._abort_if_unique_id_configured(
-                updates={CONF_HOST: self._host, CONF_PORT: self._port}
+        hosts = self._candidate_hosts(discovery_info)
+        port = discovery_info.port or DEFAULT_PORT
+        companion_id = discovery_info.properties.get("id")
+
+        # Bekannter Companion: Adresse nur ändern, wenn der aktuelle Host nicht mehr
+        # erreichbar ist und eine angekündigte Adresse tatsächlich antwortet. Ein manuell
+        # gesetzter, funktionierender Host wird nie still überschrieben.
+        entry = (
+            self.hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, companion_id)
+            if companion_id
+            else next(
+                (
+                    e
+                    for e in self._async_current_entries()
+                    if e.data.get(CONF_PORT) == port and e.data.get(CONF_HOST) in hosts
+                ),
+                None,
             )
-        else:
-            self._async_abort_entries_match({CONF_HOST: self._host, CONF_PORT: self._port})
+        )
+        if entry is not None:
+            current = (entry.data[CONF_HOST], entry.data[CONF_PORT])
+            if (current[0] in hosts and current[1] == port) or await async_host_reachable(*current):
+                return self.async_abort(reason="already_configured")
+            if (host := await self._first_reachable(hosts, port)) is None:
+                _LOGGER.debug("Zeroconf: keine angekündigte Adresse erreichbar (%s)", hosts)
+                return self.async_abort(reason="cannot_connect")
+            _LOGGER.info("Companion-Adresse aktualisiert: %s -> %s", current[0], host)
+            self.hass.config_entries.async_update_entry(
+                entry, data={**entry.data, CONF_HOST: host, CONF_PORT: port}
+            )
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
+            return self.async_abort(reason="already_configured")
+
+        if companion_id:
+            await self.async_set_unique_id(companion_id)
+        if (host := await self._first_reachable(hosts, port)) is None:
+            return self.async_abort(reason="cannot_connect")
+        self._host, self._port = host, port
         self.context["title_placeholders"] = {"host": self._host}
         return await self.async_step_zeroconf_confirm()
 

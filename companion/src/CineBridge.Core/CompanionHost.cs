@@ -52,12 +52,12 @@ public sealed class CompanionHost : IAsyncDisposable
         if (_display is not null)
             _tasks.Add(Supervise("Anzeige-Abfrage", new DisplayPoller(Store, _display, _logs.CreateLogger("Display")).RunAsync, ct));
         if (_cfg.MdnsEnabled)
-            _tasks.Add(Supervise("mDNS", new MdnsAdvertiser(BuildMdnsInfo, _logs.CreateLogger("mDNS")).RunAsync, ct));
+            _tasks.Add(Supervise("mDNS", new MdnsAdvertiser(BuildMdnsInfo, _logs.CreateLogger("mDNS"), _cfg.AdvertiseAddresses).RunAsync, ct));
     }
 
     private MdnsServiceInfo BuildMdnsInfo() => new(
         $"CineBridge-{Environment.MachineName}", ProtocolConstants.ServiceType, Environment.MachineName, Port,
-        MdnsAdvertiser.LocalIPv4Addresses(),
+        MdnsAdvertiser.LocalIPv4Addresses(_cfg.AdvertiseAddresses),
         new[] { $"id={_cfg.CompanionId}", $"version={CompanionInfo.Version}", $"protocol={ProtocolConstants.Version}", "path=/ws" });
 
     /// <summary>Startet eine Hintergrundaufgabe neu, falls sie unerwartet endet oder abstürzt.</summary>

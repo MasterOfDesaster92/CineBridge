@@ -39,6 +39,13 @@ public sealed class CompanionConfig
     public string MpcHcProcess { get; set; } = "mpc-hc64";
     public bool MdnsEnabled { get; set; } = true;
 
+    /// <summary>
+    /// IPv4-Adressen, die per mDNS angekündigt werden (z. B. <c>["192.168.178.85"]</c>). Leer = automatisch:
+    /// nur die Adresse(n) der Schnittstelle mit Standard-Gateway, damit HA keine Adresse eines
+    /// Nebennetzes ohne Route übernimmt.
+    /// </summary>
+    public List<string> AdvertiseAddresses { get; set; } = new();
+
     [JsonIgnore]
     public bool NeedsSave { get; set; }
 }

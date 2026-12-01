@@ -50,6 +50,7 @@ Aufgabenplanung deaktivieren.
 | `effect_filter` | `[]` | Nur Parameter und Techniken dieser Effektdateien melden (z. B. `["nnDYKOREL_reworked_no_logo.fx"]`); leer = alle |
 | `mpc_hc_web_port` / `mpc_hc_process` | `13579` / `mpc-hc64` | MPC-HC-Web-Interface und Prozessname |
 | `mdns_enabled` | `true` | Ankündigung `_cinebridge._tcp.local.` |
+| `advertise_addresses` | `[]` | IPv4-Adressen für die mDNS-Ankündigung. Leer = nur Schnittstelle(n) mit Standard-Gateway (verhindert, dass HA die Adresse eines Nebennetzes ohne Route übernimmt) |
 
 Log: `%APPDATA%\CineBridge\companion.log` (rotiert bei 2 MB).
 

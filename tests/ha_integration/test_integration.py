@@ -63,9 +63,11 @@ async def test_user_flow_errors(hass: HomeAssistant, server: FakeCompanion) -> N
     assert res["errors"] == {"base": "cannot_connect"}
 
 
-def _zc(port: int, props: dict | None = None) -> ZeroconfServiceInfo:
+def _zc(
+    port: int, props: dict | None = None, ips: tuple[str, ...] = ("127.0.0.1",)
+) -> ZeroconfServiceInfo:
     return ZeroconfServiceInfo(
-        ip_address="127.0.0.1", ip_addresses=["127.0.0.1"], hostname="htpc.local.",
+        ip_address=ips[0], ip_addresses=list(ips), hostname="htpc.local.",
         name="CineBridge._cinebridge._tcp.local.", port=port, type="_cinebridge._tcp.local.",
         properties=props or {},
     )
@@ -82,16 +84,86 @@ async def test_zeroconf_flow(hass: HomeAssistant, server: FakeCompanion) -> None
     await hass.async_block_till_done()
 
 
-async def test_zeroconf_updates_known_companion(
-    hass: HomeAssistant, server: FakeCompanion, entry: MockConfigEntry
+@pytest.fixture
+def only_loopback(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Andere Adressen als 127.0.0.1 gelten als unerreichbar (pytest-socket sperrt sie)."""
+    from custom_components.cinebridge import config_flow
+
+    real = config_flow.async_host_reachable
+
+    async def fake(host: str, port: int, timeout: float = 3.0) -> bool:
+        return host == "127.0.0.1" and await real(host, port, timeout)
+
+    monkeypatch.setattr(config_flow, "async_host_reachable", fake)
+
+
+async def test_zeroconf_keeps_working_host(
+    hass: HomeAssistant, server: FakeCompanion, entry: MockConfigEntry, only_loopback: None
 ) -> None:
-    entry.add_to_hass(hass)  # nicht geladen
+    """Ein erreichbarer (z. B. manuell gesetzter) Host wird nicht überschrieben."""
+    entry.add_to_hass(hass)
     res = await hass.config_entries.flow.async_init(
-        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=_zc(9999, {"id": CID})
+        DOMAIN, context={"source": SOURCE_ZEROCONF},
+        data=_zc(9999, {"id": CID}, ("127.0.0.2",)),
     )
     assert res["type"] is FlowResultType.ABORT
     assert res["reason"] == "already_configured"
-    assert entry.data["port"] == 9999
+    assert entry.data["host"] == "127.0.0.1"
+    assert entry.data["port"] == server.port
+
+
+async def test_zeroconf_updates_unreachable_host(
+    hass: HomeAssistant, server: FakeCompanion, only_loopback: None
+) -> None:
+    """Aktueller Host tot: die erreichbare der angekündigten Adressen gewinnt."""
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=CID, title="alt",
+        data={"host": "127.0.0.1", "port": 1, "token": TOKEN},
+    )
+    entry.add_to_hass(hass)  # nicht geladen
+    res = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF},
+        # 192.0.2.1 (TEST-NET) ist nicht erreichbar; 127.0.0.1 antwortet.
+        data=_zc(server.port, {"id": CID}, ("192.0.2.1", "127.0.0.1")),
+    )
+    assert res["type"] is FlowResultType.ABORT
+    assert res["reason"] == "already_configured"
+    assert entry.data["host"] == "127.0.0.1"
+    assert entry.data["port"] == server.port
+
+
+async def test_zeroconf_no_reachable_address(hass: HomeAssistant, server: FakeCompanion) -> None:
+    res = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=_zc(1, {"id": CID}, ("127.0.0.1",))
+    )
+    assert res["type"] is FlowResultType.ABORT
+    assert res["reason"] == "cannot_connect"
+
+
+async def test_zeroconf_unreachable_does_not_touch_entry(
+    hass: HomeAssistant, server: FakeCompanion
+) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=CID, title="alt",
+        data={"host": "127.0.0.1", "port": 1, "token": TOKEN},
+    )
+    entry.add_to_hass(hass)
+    res = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=_zc(2, {"id": CID}, ("127.0.0.1",))
+    )
+    assert res["reason"] == "cannot_connect"
+    assert entry.data["port"] == 1
+
+
+async def test_zeroconf_prefers_reachable_of_multiple(hass: HomeAssistant, server: FakeCompanion, only_loopback: None) -> None:
+    res = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF},
+        data=_zc(server.port, None, ("192.0.2.1", "127.0.0.1")),
+    )
+    assert res["step_id"] == "zeroconf_confirm"
+    res = await hass.config_entries.flow.async_configure(res["flow_id"], {"token": TOKEN})
+    assert res["data"]["host"] == "127.0.0.1"
+    await hass.async_block_till_done()
 
 
 async def test_options_flow(hass: HomeAssistant, server: FakeCompanion, entry: MockConfigEntry) -> None:
