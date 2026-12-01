@@ -66,8 +66,11 @@ Log: `cinebridge.log` neben dem Add-on (rotierend, 1 MB; Ausweichort `%LOCALAPPD
 
 ## Stand / offen
 
-- Gebaut und getestet: portabler Kern (Unit-Tests). Der Windows-Teil wurde bisher nur auf Syntax geprüft
-  (MinGW gegen eine Attrappe des ReShade-Headers); der echte MSVC-Build läuft in GitHub Actions.
-- Laufzeittests auf dem HTPC (Abnahme laut `docs/TASKS.md`) stehen noch aus: alle `cmd`, Ereignisse aus der
-  ReShade-Oberfläche, Dateiwechsel, Player-Neustart. Offene Fragen dafür: setzt `setZoomMode` die Zoom-Faktoren zurück
-  (betrifft `madvr.zoom` im Zustand), und liefert `IMadVRTextOsd` direkt am Filter.
+- Laufzeittest am HTPC (RDP-Sitzung, 1920×1200) am 01.12.: Verbindung, alle ReShade-Befehle, Zoom, OSD, Dateiwechsel,
+  Vollbild, Pipe- und Player-Neustart ohne Fehler; die Befunde (Profile, Zoom-Zustand, Wertebereich, Preset-Ereignis,
+  Preset-Liste, leere Zwischen-Snapshots) sind behoben und stehen zur Wiederholung an.
+- Nicht getestet: Ereignisse aus der ReShade-Oberfläche, Betrieb am Beamer (HDR, Exclusive Mode).
+- `madVR`: `setZoomMode` setzt die Zoom-Faktoren zurück; das Add-on meldet danach 1,0.
+- Nicht umgesetzt: `reshade.errors` (ReShade bietet in API 14 keinen Zugriff auf die Kompilierfehler).
+- Ohne geöffnete Datei meldet ein Snapshot `reshade.available=false`. Es gibt dafür kein eigenes Ereignis (kein
+  Protokolleintrag); der Companion kann den Zustand aus dem Player-Status ableiten.

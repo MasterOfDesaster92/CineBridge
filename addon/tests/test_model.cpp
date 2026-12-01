@@ -93,3 +93,20 @@ TEST(model_resolve_preset) {
     CHECK(!resolve_preset("..\\evil", presets));
     CHECK(!resolve_preset("", presets));
 }
+
+TEST(model_within_bounds) {
+    CHECK(within_bounds("combo", 5, std::nullopt, std::nullopt, {0}));
+    CHECK(within_bounds("combo", 5, std::nullopt, std::nullopt, {4}));
+    CHECK(!within_bounds("combo", 5, std::nullopt, std::nullopt, {5}));
+    CHECK(!within_bounds("combo", 5, std::nullopt, std::nullopt, {-1}));
+    CHECK(within_bounds("slider", 0, 0.0, 1.0, {0.5}));
+    CHECK(!within_bounds("slider", 0, 0.0, 1.0, {1.5}));
+    CHECK(!within_bounds("slider", 0, 0.0, 1.0, {0.5, -0.1}));
+    CHECK(within_bounds("slider", 0, std::nullopt, std::nullopt, {1e9}));
+    CHECK(within_bounds("combo", 0, std::nullopt, std::nullopt, {7}));  // combo ohne Items: keine Grenze
+}
+
+TEST(model_preset_file_filter_extra) {
+    CHECK(!is_preset_file_name("cinebridge.ini"));
+    CHECK(!is_preset_file_name("ReShadeGUI.ini"));
+}

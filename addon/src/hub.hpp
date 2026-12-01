@@ -35,6 +35,10 @@ public:
 
     std::atomic<bool> pipe_connected{false};
 
+    // Zeitpunkt des letzten Frames der madVR-Runtime (ohne geöffnete Datei gibt es keine)
+    void touch_present();
+    bool present_recent(std::chrono::milliseconds within) const;
+
     // Ausgang zum Companion (setzt Pipe-Client). Nachrichten werden verworfen, solange keine Verbindung besteht.
     void send(const std::string& line);
     void set_sender(void (*fn)(const std::string&)) { sender_ = fn; }
@@ -61,6 +65,7 @@ private:
     json::Value madvr_state_;
     std::atomic<bool> snapshot_requested_{false};
     std::atomic<long long> snapshot_requested_at_{0};  // steady_clock, ms
+    std::atomic<long long> last_present_ms_{0};
 };
 
 Hub& hub();

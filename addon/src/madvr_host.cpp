@@ -207,7 +207,7 @@ void walk_groups(IMadVRSettings2* s, const std::wstring& folder, int depth, std:
         std::wstring group;
         if (!enum_name(s, true, folder, g, group)) break;
         Group info;
-        info.path = folder.empty() ? group : folder + L"\\" + group;
+        info.path = folder + L"\\" + group;
         for (int p = 0; p < 128; ++p) {
             std::wstring profile;
             if (!enum_name(s, false, info.path, p, profile)) break;
@@ -220,8 +220,15 @@ void walk_groups(IMadVRSettings2* s, const std::wstring& folder, int depth, std:
         wchar_t id[256] = L"", name[256] = L"", type[256] = L"";
         int il = 256, nl = 256, tl = 256;
         if (!s->SettingsEnumFolders(folder.c_str(), i, id, name, type, &il, &nl, &tl)) break;
-        walk_groups(s, folder.empty() ? std::wstring(id) : folder + L"\\" + id, depth + 1, out);
+        walk_groups(s, folder + L"\\" + id, depth + 1, out);
     }
+}
+
+// Die Aufzählung beginnt nicht bei "" (liefert FALSE, Fehler 2, siehe spikes/logs/madvr_probe.log),
+// sondern bei den bekannten Wurzelordnern.
+void walk_all_groups(IMadVRSettings2* s, std::vector<Group>& out) {
+    static const wchar_t* const kRoots[] = {L"processing", L"scalingParent", L"rendering", L"devices", L"ui"};
+    for (const wchar_t* root : kRoots) walk_groups(s, root, 0, out);
 }
 
 std::vector<Group> g_groups;          // nur COM-Thread
@@ -232,7 +239,7 @@ void refresh_groups(IMadVRSettings2* s, bool force) {
     s->SettingsGetRevision(&rev);
     if (!force && !g_groups.empty() && rev == g_groups_revision) return;
     std::vector<Group> groups;
-    walk_groups(s, L"", 0, groups);
+    walk_all_groups(s, groups);
     g_groups = std::move(groups);
     g_groups_revision = rev;
 }
@@ -426,7 +433,11 @@ Result cmd_zoom(const protocol::Command& c) {
             CB_WARN("madVR-Befehl %s fehlgeschlagen: 0x%08lX", op.command.c_str(), static_cast<unsigned long>(hr));
             return Result::failure(err::Failed);
         }
-        if (op.command == "setZoomMode") g_zoom["mode"] = op.text;
+        if (op.command == "setZoomMode") {
+            g_zoom["mode"] = op.text;
+            g_zoom["factor_x"] = 1.0;  // madVR setzt die Faktoren beim Moduswechsel zurück (HTPC-Test)
+            g_zoom["factor_y"] = 1.0;
+        }
         else if (op.command == "setZoomFactorX") g_zoom["factor_x"] = op.number;
         else if (op.command == "setZoomFactorY") g_zoom["factor_y"] = op.number;
     }

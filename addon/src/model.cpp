@@ -137,6 +137,19 @@ std::optional<std::vector<double>> coerce_value(UniformType type, int components
     return out;
 }
 
+bool within_bounds(const std::string& ui_type, size_t item_count, const std::optional<double>& min, const std::optional<double>& max,
+                   const std::vector<double>& values) {
+    for (double v : values) {
+        if (ui_type == "combo" && item_count > 0) {
+            if (v < 0 || v > static_cast<double>(item_count - 1)) return false;
+        } else {
+            if (min && v < *min) return false;
+            if (max && v > *max) return false;
+        }
+    }
+    return true;
+}
+
 static std::string lower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
     return s;
@@ -166,7 +179,7 @@ std::optional<std::string> resolve_preset(const std::string& arg, const std::vec
 bool is_preset_file_name(const std::string& file_name) {
     const std::string n = lower(file_name);
     if (n.size() < 5 || n.compare(n.size() - 4, 4, ".ini") != 0) return false;
-    if (n == "reshade.ini") return false;
+    if (n == "reshade.ini" || n == "reshadegui.ini" || n == "cinebridge.ini") return false;
     // ReShade<n>.ini
     if (n.rfind("reshade", 0) == 0) {
         std::string mid = n.substr(7, n.size() - 7 - 4);

@@ -49,6 +49,11 @@ std::optional<std::vector<double>> coerce_value(UniformType type, int components
 // Ergebnis ist immer ein Eintrag aus `presets` (Vergleich ohne Beachtung der Groß-/Kleinschreibung), sonst leer.
 std::optional<std::string> resolve_preset(const std::string& arg, const std::vector<std::string>& presets);
 
+// Wertebereich prüfen: bei `combo` mit Items nur 0..items-1; sonst, falls ui_min/ui_max gesetzt sind, innerhalb davon.
+// Float-Werte werden ohne Toleranz geprüft (ReShade begrenzt selbst nicht, daher prüfen wir hier).
+bool within_bounds(const std::string& ui_type, size_t item_count, const std::optional<double>& min, const std::optional<double>& max,
+                   const std::vector<double>& values);
+
 // Preset-Liste: nur *.ini, ohne ReShade.ini und ReShade<n>.ini. Ergebnis sortiert (ohne Groß-/Kleinschreibung).
 bool is_preset_file_name(const std::string& file_name);
 

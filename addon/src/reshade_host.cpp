@@ -218,6 +218,8 @@ std::atomic<long long> g_autosave_due{0};
 
 // zuletzt gemeldete Werte (JSON-Text) zur Unterdrückung von Doppelmeldungen; nur Render-Thread
 std::unordered_map<std::string, std::string> g_last;
+std::mutex g_preset_mutex;                   // schützt g_announced_preset
+std::string g_announced_preset;
 std::vector<std::string> g_presets;          // letzte Preset-Liste, nur Render-Thread
 
 std::string reshade_version() {
@@ -250,6 +252,11 @@ std::string reshade_version() {
     return cached;
 }
 
+std::string lower_ascii(std::string s) {
+    std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    return s;
+}
+
 std::vector<std::string> list_presets(const std::string& current) {
     std::vector<std::string> out;
     size_t pos = current.find_last_of("\\/");
@@ -261,7 +268,11 @@ std::vector<std::string> list_presets(const std::string& current) {
     do {
         if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) continue;
         std::string name = narrow(fd.cFileName);
-        if (model::is_preset_file_name(name)) out.push_back(dir + name);
+        if (!model::is_preset_file_name(name)) continue;
+        const std::string full = dir + name;
+        // ReShadePreset.ini ist nur die Standarddatei von ReShade; nur anbieten, wenn sie gerade aktiv ist
+        if (lower_ascii(name) == "reshadepreset.ini" && lower_ascii(full) != lower_ascii(current)) continue;
+        out.push_back(full);
     } while (FindNextFileW(h, &fd));
     FindClose(h);
     auto lower = [](std::string s) {
@@ -279,6 +290,10 @@ Value build_state(effect_runtime* rt) {
     s["api_version"] = static_cast<int>(RESHADE_API_VERSION);
     const std::string preset = current_preset(rt);
     s["preset"] = preset;
+    {
+        std::lock_guard<std::mutex> lock(g_preset_mutex);
+        g_announced_preset = preset;
+    }
     g_presets = list_presets(preset);
     Value presets = Value::array();
     for (const auto& p : g_presets) presets.push_back(p);
@@ -308,13 +323,41 @@ Value build_state(effect_runtime* rt) {
     return s;
 }
 
+// Direkt nach Start, Dateiwechsel oder Vollbildwechsel sind die Effekte kurz noch nicht geladen (0 Uniforms und
+// 0 Techniken). Solche Zwischenstände werden nicht gemeldet, damit Entitäten in HA nicht verschwinden; erst wenn es
+// nach 3 s noch leer ist, gilt es als echter Zustand (Preset ohne Effekte).
+long long g_empty_since = 0;
+
 void publish_snapshot(effect_runtime* rt) {
     Hub& h = hub();
     Value state = build_state(rt);
+    if (state.get("uniforms").size() == 0 && state.get("techniques").size() == 0) {
+        const long long now = now_ms();
+        if (g_empty_since == 0) g_empty_since = now;
+        if (now - g_empty_since < 3000) {
+            h.request_snapshot();  // später noch einmal versuchen
+            return;
+        }
+    } else {
+        g_empty_since = 0;
+    }
     h.set_reshade_state(state);
     h.send_snapshot();
     CB_INFO("Snapshot gesendet (%zu Uniforms, %zu Techniken, Preset '%s')", state.get("uniforms").size(),
             state.get("techniques").size(), state.get("preset").as_string().c_str());
+}
+
+// Presetwechsel melden (aus dem ReShade-Ereignis und nach dem Befehl; nur einmal je Wechsel)
+void announce_preset(const std::string& path) {
+    {
+        std::lock_guard<std::mutex> lock(g_preset_mutex);
+        if (g_announced_preset == path) return;
+        g_announced_preset = path;
+    }
+    Value ev = Value::object();
+    ev["preset"] = path;
+    hub().send(protocol::make_event("reshade.preset", ev));
+    hub().request_snapshot();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -356,6 +399,14 @@ Result run_command(effect_runtime* rt, const protocol::Command& c) {
         if (cmd == "reshade.set_uniform") {
             auto vals = model::coerce_value(h->type, h->components, p.get("value"));
             if (!vals) return Result::failure(err::InvalidValue);
+            {
+                const std::string ui_type = annotation_text(rt, h->v, "ui_type");
+                std::vector<char> items = annotation_raw(rt, h->v, "ui_items");
+                const size_t item_count = model::split_items(items.data(), items.size()).size();
+                if (!model::within_bounds(ui_type, item_count, annotation_number(rt, h->v, "ui_min"),
+                                          annotation_number(rt, h->v, "ui_max"), *vals))
+                    return Result::failure(err::InvalidValue);
+            }
             write_values(rt, h->v, h->type, *vals);
         } else {
             rt->reset_uniform_value(h->v);
@@ -411,6 +462,7 @@ Result run_command(effect_runtime* rt, const protocol::Command& c) {
         rt->set_current_preset_path(path->c_str());
         g_autosave_due = 0;
         const std::string now = current_preset(rt);
+        announce_preset(now);
         if (model::resolve_preset(now, {*path}) != *path) {
             CB_WARN("Presetwechsel auf '%s' gemeldet, aktuell aber '%s'", path->c_str(), now.c_str());
             return Result::failure(err::Failed);
@@ -487,6 +539,8 @@ void flush_dirty(effect_runtime* rt) {
 // ---------------------------------------------------------------------------------------------
 void on_present(effect_runtime* rt) {
     Hub& h = hub();
+    if (!is_madvr_runtime(rt)) return;
+    h.touch_present();
     // Billiger Vorabtest: nur arbeiten, wenn es etwas zu tun gibt oder Änderungen vorliegen.
     const bool work = h.reshade_work.load();
     bool dirty = false;
@@ -496,7 +550,6 @@ void on_present(effect_runtime* rt) {
     }
     const long long due = g_autosave_due.load();
     if (!work && !dirty && due == 0) return;
-    if (!is_madvr_runtime(rt)) return;
 
     try {
         if (work) {
@@ -570,10 +623,7 @@ void on_set_current_preset_path(effect_runtime* rt, const char* path) {
         if (!is_madvr_runtime(rt)) return;
         clear_dirty();  // alle Werte haben sich geändert, der Snapshot ersetzt Einzelmeldungen
         g_autosave_due = 0;
-        Value ev = Value::object();
-        ev["preset"] = path ? path : "";
-        hub().send(protocol::make_event("reshade.preset", ev));
-        hub().request_snapshot();
+        announce_preset(path ? path : "");
     } catch (...) {
     }
 }

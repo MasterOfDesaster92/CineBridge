@@ -42,6 +42,12 @@ json::Value Hub::madvr_state() const {
     return v;
 }
 
+void Hub::touch_present() { last_present_ms_ = now_ms(); }
+bool Hub::present_recent(std::chrono::milliseconds within) const {
+    const long long t = last_present_ms_.load();
+    return t != 0 && now_ms() - t <= within.count();
+}
+
 void Hub::request_snapshot() {
     snapshot_requested_at_ = now_ms();
     snapshot_requested_ = true;
@@ -51,7 +57,15 @@ bool Hub::take_snapshot_request() { return snapshot_requested_.exchange(false); 
 bool Hub::snapshot_overdue(std::chrono::milliseconds fallback_after) const {
     return snapshot_requested_.load() && now_ms() - snapshot_requested_at_.load() >= fallback_after.count();
 }
-void Hub::send_snapshot() { send(protocol::make_snapshot(reshade_state(), madvr_state())); }
+void Hub::send_snapshot() {
+    // Ohne aktuelle Frames (keine Datei geöffnet) sind die zwischengespeicherten ReShade-Werte veraltet.
+    json::Value reshade = present_recent(std::chrono::milliseconds(3000)) ? reshade_state() : json::Value();
+    if (reshade.is_null()) {
+        reshade = json::Value::object();
+        reshade["available"] = false;
+    }
+    send(protocol::make_snapshot(std::move(reshade), madvr_state()));
+}
 
 void load_settings(Settings& s, const std::wstring& ini) {
     const wchar_t* sec = L"cinebridge";
