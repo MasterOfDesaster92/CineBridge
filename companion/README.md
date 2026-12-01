@@ -29,8 +29,11 @@ dotnet publish companion/src/CineBridge.Companion -c Release -o publish   # Einz
 4. In MPC-HC das Web-Interface aktivieren (Optionen → Player → Web-Interface, Port 13579), damit Datei,
    Status und Position gemeldet werden.
 
-Der Task startet den Companion bei der Anmeldung und nach einem Absturz neu (Unbehandelte Ausnahme → Exit-Code 1).
-Eine zweite Instanz beendet sich sofort.
+Der Task startet den Companion bei der Anmeldung und prüft danach jede Minute: Läuft er nicht (Absturz oder
+beendet), wird er neu gestartet. Eine zweite Instanz beendet sich sofort.
+
+Das gilt auch nach „Beenden“ im Tray. Soll er aus bleiben, die Aufgabe „CineBridge Companion“ in der
+Aufgabenplanung deaktivieren.
 
 ## Konfiguration
 
@@ -44,6 +47,7 @@ Eine zweite Instanz beendet sich sofort.
 | `pipe_name` | `cinebridge` | Named Pipe für das Add-on |
 | `madvr_profile_group` | leer | Nur diese madVR-Profilgruppe an HA melden (Pfad oder letzter Pfadteil); leer = alle |
 | `category_filter` | `[]` | Nur ReShade-Parameter dieser Kategorien melden; leer = alle (HA wählt selbst die Standard-Entitäten) |
+| `effect_filter` | `[]` | Nur Parameter und Techniken dieser Effektdateien melden (z. B. `["nnDYKOREL_reworked_no_logo.fx"]`); leer = alle |
 | `mpc_hc_web_port` / `mpc_hc_process` | `13579` / `mpc-hc64` | MPC-HC-Web-Interface und Prozessname |
 | `mdns_enabled` | `true` | Ankündigung `_cinebridge._tcp.local.` |
 

@@ -257,6 +257,15 @@ public class EndToEndTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Madvr_found_after_snapshot_brings_profile_groups()
+    {
+        // Wie beim echten Player-Start: der Zustand kennt noch keine Profilgruppen, dann meldet das Add-on madVR.
+        _f.Host.Store.Apply(new CineBridge.Core.State.PatchOp("madvr", new JsonObject { ["available"] = false }));
+        _f.Sim.SetMadvrAvailable(true);
+        await Fixture.WaitFor(() => _f.Host.Store.Get("madvr")?["profile_groups"] is JsonArray { Count: 1 });
+    }
+
+    [Fact]
     public async Task Ping_pong_and_get_state()
     {
         var (c, _) = await LoggedInAsync();

@@ -3,7 +3,7 @@ using CineBridge.Core.Config;
 
 namespace CineBridge.Core.State;
 
-/// <summary>Wendet die Filter aus config.json (Kategorien, Profilgruppe) auf einen Add-on-Snapshot an.</summary>
+/// <summary>Wendet die Filter aus config.json (Kategorien, Effekte, Profilgruppe) auf einen Add-on-Snapshot an.</summary>
 public static class SnapshotFilter
 {
     public static JsonObject FilterReshade(JsonObject reshade, CompanionConfig cfg)
@@ -20,7 +20,25 @@ public static class SnapshotFilter
             }
             copy["uniforms"] = keep;
         }
+        if (cfg.EffectFilter.Count > 0)
+        {
+            KeepEffects(copy, "uniforms", cfg);
+            KeepEffects(copy, "techniques", cfg);
+        }
         return copy;
+    }
+
+    private static void KeepEffects(JsonObject reshade, string list, CompanionConfig cfg)
+    {
+        if (reshade[list] is not JsonArray items) return;
+        var keep = new JsonArray();
+        foreach (var item in items)
+        {
+            var effect = (string?)item?["effect"] ?? "";
+            if (cfg.EffectFilter.Any(e => string.Equals(e, effect, StringComparison.OrdinalIgnoreCase)))
+                keep.Add(item!.DeepClone());
+        }
+        reshade[list] = keep;
     }
 
     public static JsonObject FilterMadvr(JsonObject madvr, CompanionConfig cfg)

@@ -116,6 +116,19 @@ public class StateStoreTests
     }
 
     [Fact]
+    public void Effect_filter_keeps_only_listed_effects()
+    {
+        var snapshot = JsonNode.Parse("""
+            {"uniforms":[{"id":"a.fx::x","effect":"a.fx"},{"id":"b.fx::x","effect":"b.fx"}],
+             "techniques":[{"id":"a.fx::t","effect":"a.fx"},{"id":"b.fx::t","effect":"b.fx"}]}
+            """)!.AsObject();
+        var r = SnapshotFilter.FilterReshade(snapshot, new CompanionConfig { EffectFilter = { "A.FX" } });
+        Assert.Equal("a.fx::x", (string?)((JsonArray)r["uniforms"]!).Single()!["id"]);
+        Assert.Equal("a.fx::t", (string?)((JsonArray)r["techniques"]!).Single()!["id"]);
+        Assert.Equal(2, ((JsonArray)SnapshotFilter.FilterReshade(snapshot, new CompanionConfig())["uniforms"]!).Count);
+    }
+
+    [Fact]
     public void Translator_maps_all_topics()
     {
         JsonObject E(string json) => JsonNode.Parse(json)!.AsObject();
@@ -162,6 +175,8 @@ public class MiscTests
         var p = MpcHcVariables.Parse(html);
         Assert.Equal(new PlayerInfo(true, "playing", @"D:\Filme\film & mehr.mkv", 90.5, 7200), p);
         Assert.Equal("stopped", MpcHcVariables.Parse("""<p id="state">-1</p><p id="statestring">N/A</p>""").State);
+        Assert.Equal("playing", MpcHcVariables.Parse("""<p id="state">2</p><p id="statestring">Wiedergabe</p>""").State);
+        Assert.Equal("paused", MpcHcVariables.Parse("""<p id="state">1</p><p id="statestring">Pause</p>""").State);
     }
 
     [Fact]
